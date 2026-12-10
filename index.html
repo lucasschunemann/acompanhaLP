@@ -3,13 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Acompanha · Sua segunda já chega resolvida</title>
-  <meta name="claude:search" content="Landing page de um SaaS que manda boletos, pedidos prontos e resumo semanal pelo WhatsApp para lojas de material de construção. O visitante experimenta um simulador de WhatsApp, faz um teste cronometrado de dez segundos, usa uma calculadora de tempo e liga um modo de notas de design. Visual claro, verde e branco, com muito movimento na rolagem, no estilo de página de produto e estudo de caso de UX.">
-  <meta name="description" content="O Acompanha lê as notas fiscais da sua loja de material de construção e manda no seu WhatsApp o que vence, o que repor e o pedido pronto para o representante. Sem login, sem planilha.">
+  <title>Acompanha · Pedido e cotação para lojas de material de construção</title>
+  <meta name="claude:search" content="Landing page de um aplicativo de compras para lojas de material de construção: monta o pedido pelas notas fiscais, envia cotação aos representantes pelo WhatsApp e compara as respostas lado a lado, com frete, prazo e entrega. O visitante faz uma cotação de demonstração, vincula fornecedores a contatos, faz um teste cronometrado e consulta planos e perguntas frequentes. Visual claro, verde e branco, com animações de rolagem e um modo de notas de design.">
+  <meta name="description" content="O Acompanha monta o pedido a partir das notas fiscais da sua loja, envia a cotação aos representantes pelo WhatsApp e compara as respostas lado a lado: preço por item, frete, prazo e entrega.">
   <meta name="theme-color" content="#fcfcfa">
-  <meta property="og:title" content="Acompanha · Sua segunda já chega resolvida">
-  <meta property="og:description" content="Boletos da semana, pedido pronto ao representante e notas para a contadora. No seu WhatsApp, toda segunda às 7h30.">
-  <meta property="og:image" content="assets/img/og-cover.png">
+  <meta property="og:title" content="Acompanha · Pedido e cotação para lojas de material de construção">
+  <meta property="og:description" content="Cotação com seus representantes pelo WhatsApp, respostas organizadas numa tabela só.">
   <link rel="preload" href="vendor/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="vendor/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2310C28E'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11.5' stroke='white' stroke-width='3.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
@@ -18,268 +17,414 @@
 </head>
 <body>
 
-<!-- SVG sprite ------------------------------------------------------------ -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-6.5 8 6.5V20h-5v-5H9v5H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
   <symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></g></symbol>
   <symbol id="i-wallet" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 7.5A2.5 2.5 0 016.5 5H18v3"/><rect x="4" y="7.5" width="16.5" height="12" rx="2.5"/><path d="M16 13.5h1.5"/></g></symbol>
   <symbol id="i-box" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></g></symbol>
   <symbol id="i-gear" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></g></symbol>
   <symbol id="i-send" viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-2.5-6.5L4 12z" fill="currentColor"/></symbol>
   <symbol id="i-whats" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5a9.5 9.5 0 00-8.2 14.3L2.5 21.5l4.8-1.3A9.5 9.5 0 1012 2.5zm0 17.2a7.7 7.7 0 01-3.9-1.1l-.3-.2-2.8.8.8-2.8-.2-.3A7.7 7.7 0 1112 19.7zm4.3-5.8c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.3 6.3 0 01-3.1-2.7c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.7-1.7c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 00-.7.3 2.8 2.8 0 00-.9 2.1 4.9 4.9 0 001 2.6 11.2 11.2 0 004.3 3.8c1.6.7 2.2.7 3 .6a2.6 2.6 0 001.7-1.2 2.1 2.1 0 00.1-1.2c0-.1-.2-.2-.4-.3z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-paste" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="6" y="5" width="12" height="16" rx="2.5"/><path d="M9 5V3.5h6V5M9 11h6M9 15h4"/></g></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></g></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0013 0M12 17.5V21"/></g></symbol>
   <symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/></g></symbol>
-  <symbol id="i-eye" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></g></symbol>
-  <symbol id="i-store" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 9.5V20h16V9.5M3 9.5L5 4h14l2 5.5a3 3 0 01-6 0 3 3 0 01-6 0 3 3 0 01-6 0z"/><path d="M10 20v-5h4v5"/></g></symbol>
-  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M15 5l4 4L8 20H4v-4L15 5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
-  <symbol id="i-bell" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 16V11a6 6 0 0112 0v5l1.5 2h-15L6 16z"/><path d="M10 20.5a2 2 0 004 0"/></g></symbol>
-  <symbol id="i-verified" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l2.4 2.1 3.2-.3.9 3.1 2.8 1.6-1 3 1 3-2.8 1.6-.9 3.1-3.2-.3L12 22l-2.4-2.1-3.2.3-.9-3.1-2.8-1.6 1-3-1-3 2.8-1.6.9-3.1 3.2.3L12 2zm-1.3 13.6l6-6-1.4-1.4-4.6 4.6-2.3-2.3L7 11.9l3.7 3.7z"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
 <div class="progress" aria-hidden="true"></div>
 
-<!-- Preloader: 7h29 vira 7h30 ------------------------------------------- -->
-<div class="loader" aria-hidden="true">
-  <div class="loader__clock"><span>7</span><span>:</span><span>3</span><span class="digit"><span>9</span><span>0</span></span></div>
-  <span class="loader__ping"></span>
-  <p class="loader__label">Segunda-feira</p>
-</div>
-
-<!-- Navegação --------------------------------------------------------- -->
 <header class="nav" id="nav">
   <a class="logo" href="#top" aria-label="Acompanha, início">
-    <span class="logo__mark"><svg viewBox="0 0 24 24"><use href="#i-check" style="color:#fff"/></svg></span>
+    <span class="logo__mark"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span>
     acompanha
   </a>
   <nav class="nav__links" aria-label="Seções">
-    <a href="#experimente">Experimente</a>
-    <a href="#teste">Teste de 10 s</a>
-    <a href="#ritmo">Como chega</a>
-    <a href="#painel">Painel</a>
-    <a href="#tempo">Seu tempo</a>
+    <a href="#cotacao">Cotação</a>
+    <a href="#configurar">Configuração</a>
+    <a href="#teste">Teste</a>
+    <a href="#planos">Planos</a>
+    <a href="#perguntas">Perguntas</a>
   </nav>
   <div class="nav__right">
-    <button class="case-toggle" id="caseToggle" aria-pressed="false" title="Mostrar as decisões de UX (atalho: N)">
+    <button class="case-toggle" id="caseToggle" type="button" aria-pressed="false" title="Mostrar as notas de design (atalho: N)">
       <span class="case-toggle__switch" aria-hidden="true"></span>
       <span class="case-toggle__text">Notas de design</span>
-      <kbd>N</kbd>
     </button>
-    <a class="btn btn--dark btn--sm" href="#comecar"><span class="hide-s">Quero na minha loja</span><span class="show-s">Começar</span></a>
+    <a class="nav__login" href="#entrar" data-login>Entrar</a>
+    <a class="btn btn--dark btn--sm" href="#demonstracao"><span class="hide-s">Agendar demonstração</span><span class="show-s">Demonstração</span></a>
   </div>
 </header>
 
 <div class="case-banner" role="status">
   <i aria-hidden="true"></i>
-  <span>Modo case ligado: passe o mouse nos marcadores para ver cada decisão.</span>
+  <span>Notas de design ligadas. Passe o mouse nos marcadores numerados.</span>
   <button type="button" data-case-off>Desligar</button>
 </div>
 
 <main id="top">
 
-<!-- 1 · HERO ============================================================ -->
+<!-- HERO ================================================================ -->
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero__bg dots" aria-hidden="true"></div>
   <div class="wrap hero__grid">
     <div class="hero__copy">
-      <span class="eyebrow">Para lojas de material de construção</span>
-      <h1 class="h-xl hero__title" id="hero-title">
-        <span class="line"><span>Sua segunda</span></span>
-        <span class="line"><span>já chega</span></span>
-        <span class="line"><span class="green">resolvida.</span></span>
+      <p class="kicker">Para lojas de material de construção</p>
+      <h1 class="hero__title" id="hero-title">
+        <span class="line"><span>Cotação com seus</span></span>
+        <span class="line"><span>representantes,</span></span>
+        <span class="line"><span>lado a lado.</span></span>
       </h1>
-      <p class="lead hero__lead" data-note="Valor antes da explicação|O subtítulo descreve três tarefas concretas, não uma plataforma. A persona não compra 'gestão'; compra a segunda-feira de volta.">
-        O Acompanha lê as notas fiscais da <b data-p="loja">Casa do Construtor</b> e manda no seu WhatsApp o que vence, o que repor e o pedido pronto para o representante. Sem login. Sem planilha.
+      <p class="lead hero__lead" data-note="A tarefa antes da plataforma|O subtítulo descreve o trabalho que a loja já faz, na ordem em que faz: montar o pedido, pedir preço, comparar e fechar. Nenhum termo de software.">
+        O Acompanha monta o pedido a partir das notas fiscais da <b data-p="loja">Casa do Construtor</b>, envia a cotação pelo WhatsApp e organiza cada resposta numa tabela: preço por item, frete, prazo e entrega. Você escolhe e fecha.
       </p>
       <div class="hero__ctas">
-        <a class="btn btn--primary" href="#experimente">Experimentar agora <svg class="arrow" width="18" height="18"><use href="#i-arrow"/></svg></a>
-        <button class="personal-chip" type="button" data-open-personal>
-          <svg><use href="#i-pencil"/></svg> Ver com o nome da minha loja
-        </button>
+        <a class="btn btn--primary" href="#cotacao">Fazer uma cotação de teste <svg class="arrow" width="18" height="18"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn--ghost" href="#demonstracao">Agendar demonstração</a>
       </div>
-      <div class="hero__meta">
-        <span><svg><use href="#i-whats"/></svg> Chega no WhatsApp que você já usa</span>
-        <span><svg><use href="#i-lock"/></svg> Só os dados da sua loja</span>
-      </div>
+      <button class="personal-link" type="button" data-open-personal>Ver a página com o nome da minha loja</button>
     </div>
 
     <div class="hero__stage" aria-hidden="true">
-      <div class="float float--a" data-depth="0.6"><img src="assets/img/argamassa.jpg" alt=""></div>
-      <div class="float float--b" data-depth="1.1"><img src="assets/img/rejunte-cinza.jpg" alt=""></div>
-      <div class="float float--c" data-depth="0.8"><img src="assets/img/cimento.jpg" alt=""></div>
-      <div class="float float--d" data-depth="1.4"><img src="assets/img/rejunte-branco.jpg" alt=""></div>
+      <div class="float float--a" data-depth="0.7"><img src="assets/img/cimento.jpg" alt=""></div>
+      <div class="float float--b" data-depth="1.2"><img src="assets/img/rejunte-cinza.jpg" alt=""></div>
+      <div class="float float--c" data-depth="0.9"><img src="assets/img/argamassa.jpg" alt=""></div>
 
-      <div class="hero__phone">
-        <div class="phone">
-          <div class="phone__screen">
-            <div class="wa">
-              <div class="wa__status"><span>7:30</span><span class="wa__status-icons"><i style="width:16px;height:9px"></i><i style="width:22px;height:10px;border-radius:3px"></i></span></div>
-              <div class="wa__head">
-                <button class="wa__back" tabindex="-1">‹</button>
-                <span class="wa__avatar">A</span>
-                <div class="wa__who"><b>Acompanha <svg class="wa__verified"><use href="#i-verified"/></svg></b><small>Conta comercial</small></div>
-              </div>
-              <div class="wa__body" id="heroChat"><div class="wa__spacer"></div></div>
-              <div class="wa__input"><div class="wa__field">Mensagem</div><button class="wa__send" tabindex="-1" disabled><svg><use href="#i-send"/></svg></button></div>
-            </div>
+      <div class="hero__app" data-note="Resposta do WhatsApp vira linha da tabela|O texto livre do representante é lido em preço por item, frete, prazo e entrega. A falta de um item aparece em laranja, abaixo do total, sem esconder a resposta.">
+        <div class="happ">
+          <div class="happ__top">
+            <span class="happ__crumb">Pedidos / <b>Reposição para sexta</b></span>
+            <span class="happ__prog"><span id="heroProgLabel">0 de 3 respostas</span><i><b id="heroProgBar"></b></i></span>
+          </div>
+          <div class="happ__order">
+            <span class="thumbs"><img src="assets/img/cimento.jpg" alt=""><img src="assets/img/argamassa.jpg" alt=""><img src="assets/img/rejunte-cinza.jpg" alt=""></span>
+            <span><b>Pedido · 3 itens</b><small>60 sacos de cimento CP-II, 40 de argamassa AC-II e 24 rejuntes cinza</small></span>
+          </div>
+          <div class="happ__table" id="heroTable">
+            <div class="happ__row happ__row--head"><span>Representante</span><span>Situação</span><span>Total com frete</span><span>Prazo</span><span>Entrega</span></div>
           </div>
         </div>
       </div>
 
-      <div class="hero__toast">
-        <span class="hero__toast-icon"><svg><use href="#i-check"/></svg></span>
-        <span><b>Novembro fechado</b>47 notas enviadas para a Joana, sua contadora.</span>
+      <div class="hero__phone">
+        <div class="phone phone--s">
+          <div class="phone__screen">
+            <div class="wa">
+              <div class="wa__status"><span>10:58</span><span class="wa__status-icons"><i style="width:16px;height:9px"></i><i style="width:22px;height:10px;border-radius:3px"></i></span></div>
+              <div class="wa__head">
+                <span class="wa__back">‹</span>
+                <span class="wa__avatar wa__avatar--m" id="heroAvatar">M</span>
+                <div class="wa__who"><b id="heroWho">Marcos Quartzolit</b><small id="heroWhoSub">online</small></div>
+              </div>
+              <div class="wa__body" id="heroChat"><div class="wa__spacer"></div></div>
+              <div class="wa__input"><div class="wa__field">Mensagem</div><span class="wa__send"><svg><use href="#i-send"/></svg></span></div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 
-  <div class="ticker" aria-hidden="true">
-    <div class="ticker__track" id="ticker"></div>
-  </div>
+  <div class="ticker" aria-hidden="true"><div class="ticker__track" id="ticker"></div></div>
 </section>
 
-<!-- 2 · MANIFESTO ======================================================== -->
-<section class="manifesto" aria-label="Por que o Acompanha existe">
+<!-- PROBLEMA ============================================================ -->
+<section class="manifesto" aria-label="O problema">
   <div class="wrap">
     <p class="manifesto__text" id="manifesto">
-      Você não precisa de mais um sistema para analisar. Precisa de alguém que leia as notas, anote os boletos e monte o pedido antes de faltar. <em>O Acompanha faz isso por você,</em> toda semana, no WhatsApp.
+      Pedir preço a três representantes toma boa parte da manhã: uma conversa com cada um, respostas em formatos diferentes e a conta feita no caderno, sem saber se o mais barato tem todos os itens. O Acompanha reúne as respostas numa tabela e faz a conta.
     </p>
-    <div class="manifesto__sign"><i></i> A tese do produto: devolver tempo à loja pequena.</div>
   </div>
 </section>
 
-<!-- 3 · CAOS → ORDEM ===================================================== -->
+<!-- CAOS → TABELA ========================================================= -->
 <section class="chaos" id="chaos" aria-labelledby="chaos-title">
   <div class="chaos__inner">
     <div class="chaos__field" id="chaosField" aria-hidden="true"></div>
     <div class="chaos__copy">
-      <span class="eyebrow">Toda segunda-feira</span>
       <h2 class="h-m" id="chaos-title">
         <span class="chaos__swap">
-          <span data-swap="a">Nota, boleto, caderno, ligação, planilha.</span>
-          <span data-swap="b" style="opacity:0">Uma mensagem. Às 7h30. Lida em dez segundos.</span>
+          <span data-swap="a">Cada representante responde de um jeito.</span>
+          <span data-swap="b" style="opacity:0">No Acompanha, cada resposta vira uma linha da mesma tabela.</span>
         </span>
       </h2>
-      <div class="chaos__count"><b id="chaosCount">14</b><span id="chaosCountLabel">papéis espalhados<br>pelo balcão</span></div>
+      <div class="chaos__count"><b id="chaosCount">13</b><span id="chaosCountLabel">mensagens, anotações<br>e papéis</span></div>
     </div>
-    <div class="chaos__phone" aria-hidden="true">
-      <div class="phone">
-        <div class="phone__screen">
-          <div class="wa">
-            <div class="wa__status"><span>7:30</span><span class="wa__status-icons"><i style="width:16px;height:9px"></i><i style="width:22px;height:10px;border-radius:3px"></i></span></div>
-            <div class="wa__head"><button class="wa__back" tabindex="-1">‹</button><span class="wa__avatar">A</span><div class="wa__who"><b>Acompanha</b><small>Conta comercial</small></div></div>
-            <div class="wa__body">
-              <div class="wa__spacer"></div>
-              <div class="day">Segunda, 8 de dez</div>
-              <div class="msg msg--in" id="chaosMsg">
-                <p class="h">Sua semana</p>
-                <p class="sub">8 a 12 de dezembro</p>
-                <span class="label">A pagar · 4 boletos</span>
-                <div class="rows">
-                  <div class="row"><span class="d">Ter</span><span>Votorantim</span><span class="v">R$ 1.240</span></div>
-                  <div class="row is-heavy"><span class="d">Qui</span><span>Quartzolit</span><span class="v">R$ 3.180</span></div>
-                  <div class="row is-heavy"><span class="d">Qui</span><span>Tigre</span><span class="v">R$ 860</span></div>
-                  <div class="row"><span class="d">Sex</span><span>Votorantim</span><span class="v">R$ 1.240</span></div>
-                </div>
-                <span class="label">Talvez repor</span>
-                <p>Argamassa AC-II e rejunte cinza acabam antes de sexta.</p>
-                <time>07:30</time>
-              </div>
-              <div class="msg-actions"><button class="wa-btn" tabindex="-1">Montar pedido</button><button class="wa-btn" tabindex="-1">Me lembra na quinta</button></div>
-            </div>
-            <div class="wa__input"><div class="wa__field">Mensagem</div><button class="wa__send" tabindex="-1" disabled><svg><use href="#i-send"/></svg></button></div>
-          </div>
-        </div>
+    <div class="chaos__result" aria-hidden="true">
+      <div class="mini-matrix" id="chaosCard">
+        <div class="mm__head"><span>Produto</span><span>Marcos</span><span>Rafael</span><span>Paulo</span></div>
+        <div class="mm__row"><span>Cimento CP-II · 60</span><span>2.310</span><span>2.220</span><span class="best">2.160</span></div>
+        <div class="mm__row"><span>Argamassa AC-II · 40</span><span>1.680</span><span>1.640</span><span class="best">1.520</span></div>
+        <div class="mm__row"><span>Rejunte cinza · 24</span><span class="best">330</span><span class="best">330</span><span class="miss">Não tem</span></div>
+        <div class="mm__row"><span>Frete</span><span>Incluso</span><span>180</span><span>150</span></div>
+        <div class="mm__row mm__row--total"><span>Total</span><span class="pick">4.320</span><span>4.370</span><span class="partial">3.830 · 2 de 3</span></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 4 · SIMULADOR ======================================================== -->
-<div style="padding-top: clamp(80px, 10vw, 140px)"></div>
-<section class="sim section" id="experimente" aria-labelledby="sim-title">
+<!-- DEMO: COTAÇÃO ======================================================= -->
+<div class="spacer-l"></div>
+<section class="demo section" id="cotacao" aria-labelledby="demo-title">
+  <div class="wrap">
+    <div class="section__head section__head--dark">
+      <h2 class="h-l" id="demo-title">Faça uma cotação.</h2>
+      <p class="lead">Esta é a tela de pedido do Acompanha, com dados de exemplo. Ajuste as quantidades, peça preço aos representantes, compare as respostas e feche.</p>
+    </div>
+
+    <div class="browser demo__browser" id="demoBrowser">
+      <div class="browser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="browser__url">app.acompanha.com.br/pedidos/reposicao-para-sexta</span></div>
+      <div class="app">
+        <div class="app__side" aria-hidden="true">
+          <span class="app__logo" data-p-logo>CC</span>
+          <span class="app__nav is-on"><svg><use href="#i-home"/></svg></span>
+          <span class="app__nav"><svg><use href="#i-cal"/></svg></span>
+          <span class="app__nav"><svg><use href="#i-wallet"/></svg></span>
+          <span class="app__nav"><svg><use href="#i-box"/></svg></span>
+          <span class="app__nav" style="margin-top:auto"><svg><use href="#i-gear"/></svg></span>
+          <span class="app__avatar" data-p-initial>C</span>
+        </div>
+        <div class="app__main demo__main" id="demoMain">
+          <div class="app__crumb">Acompanha &nbsp;/&nbsp; Pedidos &nbsp;/&nbsp; <b>Reposição para sexta</b></div>
+          <div class="demo__head">
+            <h3 class="demo__title">Reposição para sexta</h3>
+            <div class="steps" role="tablist" aria-label="Etapas do pedido" data-note="Três etapas visíveis|Pedido, Cotação e Decisão ficam sempre no topo. A etapa concluída ganha o visto e continua clicável para voltar e ajustar.">
+              <button class="step is-on" role="tab" data-go="0" aria-selected="true"><svg class="step__ok"><use href="#i-check"/></svg>1 Pedido</button>
+              <button class="step" role="tab" data-go="1" aria-selected="false" disabled><svg class="step__ok"><use href="#i-check"/></svg>2 Cotação</button>
+              <button class="step" role="tab" data-go="2" aria-selected="false" disabled><svg class="step__ok"><use href="#i-check"/></svg>3 Decisão</button>
+            </div>
+            <span class="demo__meta" id="demoMeta">pelo ritmo de compra dos últimos 90 dias</span>
+          </div>
+          <div class="summary" id="demoSummary" aria-live="polite" data-note="A conta vem escrita|Acima da tabela, uma frase diz quem fecha mais barato e por quê, inclusive o efeito do frete. Reconhecimento em vez de memória (Nielsen, 1994): o lojista não precisa somar colunas para decidir."></div>
+
+          <div class="panes">
+            <!-- 1 · Pedido -->
+            <div class="pane is-on" data-pane="0">
+              <div class="card card--flush">
+                <div class="card__hd">
+                  <div><p class="card__title">Itens do pedido</p><p class="card__sub">Quantidades pelo seu ritmo de compra. Ajuste se precisar.</p></div>
+                </div>
+                <div class="otable" id="orderTable" role="table" aria-label="Itens do pedido"></div>
+                <div class="card__ft">
+                  <button class="abtn" type="button" id="btnDireto">Enviar aos de sempre</button>
+                  <button class="abtn abtn--go" type="button" id="btnCotar">Pedir cotação</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2 · Cotação -->
+            <div class="pane" data-pane="1">
+              <div class="card ordline">
+                <span class="thumbs"><img src="assets/img/cimento.jpg" alt=""><img src="assets/img/argamassa.jpg" alt=""><img src="assets/img/rejunte-cinza.jpg" alt=""></span>
+                <span><b>Pedido · 3 itens</b><small id="ordLineText"></small></span>
+                <button class="linkbtn" type="button" data-go="0">Ver pedido</button>
+              </div>
+              <div class="card card--flush">
+                <div class="card__hd">
+                  <div><p class="card__title" id="quoteTitle">Cotação pelo Acompanha</p><p class="card__sub" id="quoteSub"></p></div>
+                  <span class="prog"><span id="quoteProgLabel">0 de 3 respostas</span><i><b id="quoteProgBar"></b></i></span>
+                </div>
+                <div class="qtable" id="quoteTable"></div>
+                <div class="card__ft">
+                  <span class="card__hint" id="quoteHint"></span>
+                  <button class="abtn abtn--go" type="button" id="btnComparar" disabled>Comparar respostas</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3 · Decisão -->
+            <div class="pane" data-pane="2">
+              <div class="card card--flush">
+                <div class="card__hd">
+                  <div><p class="card__title" id="matrixTitle">3 respostas, lado a lado</p><p class="card__sub">Preço por item de cada representante. O menor de cada linha aparece em verde.</p></div>
+                </div>
+                <div class="matrix-wrap" data-lenis-prevent data-note="Totais só competem quando o pedido é o mesmo|A resposta parcial fica esmaecida e sem escolha. A coluna Dividir é calculada com o menor preço de cada item e soma o frete de quem entrega.">
+                  <div class="matrix" id="matrix"></div>
+                </div>
+                <div class="card__ft">
+                  <span class="card__hint" id="closeHint"></span>
+                  <button class="abtn abtn--go" type="button" id="btnFechar">Fechar</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- gaveta: pedir cotação -->
+          <div class="scrim" id="scrim" hidden></div>
+          <aside class="drawer" id="drawer" aria-labelledby="drawerTitle" hidden>
+            <div class="drawer__hd">
+              <div><h4 id="drawerTitle">Pedir cotação</h4><p>Os mesmos itens vão para cada representante marcado. Quem não responder pode ficar de fora da comparação.</p></div>
+              <button class="iconbtn" type="button" data-close-drawer aria-label="Fechar"><svg><use href="#i-x"/></svg></button>
+            </div>
+            <div class="drawer__bd" data-lenis-prevent>
+              <p class="dlabel">Representantes · tirados das suas notas</p>
+              <div class="replist" id="repList"></div>
+              <p class="dlabel">Como enviar</p>
+              <div class="modes" data-note="Dois canais, um padrão|Pelo seu WhatsApp é o padrão porque não tem custo de envio. Pelo número do Acompanha, as respostas entram sozinhas. Cada opção diz o que considera.">
+                <label class="mode"><input type="radio" name="mode" value="A" checked><span><b>Pelo seu WhatsApp</b><small>Você abre cada conversa com a mensagem pronta e cola a resposta aqui. Sem custo.</small></span></label>
+                <label class="mode"><input type="radio" name="mode" value="B"><span><b>Pelo número do Acompanha</b><small>Enviamos em nome da <span data-p="loja">Casa do Construtor</span> e lemos as respostas por você.</small></span></label>
+              </div>
+              <p class="dlabel">Mensagem que eles recebem</p>
+              <div class="preview" id="msgPreview"></div>
+            </div>
+            <div class="drawer__ft">
+              <button class="abtn" type="button" data-close-drawer>Cancelar</button>
+              <button class="abtn abtn--go" type="button" id="btnEnviarCot">Pedir a 3 representantes</button>
+            </div>
+          </aside>
+
+          <!-- gaveta: colar resposta -->
+          <aside class="drawer" id="pasteDrawer" aria-labelledby="pasteTitle" hidden>
+            <div class="drawer__hd">
+              <div><h4 id="pasteTitle">Colar resposta</h4><p>Cole a mensagem do representante. O Acompanha lê o preço de cada item, o frete, o prazo e a entrega.</p></div>
+              <button class="iconbtn" type="button" data-close-drawer aria-label="Fechar"><svg><use href="#i-x"/></svg></button>
+            </div>
+            <div class="drawer__bd" data-lenis-prevent>
+              <p class="dlabel">Mensagem colada</p>
+              <div class="pasted" id="pasteText"></div>
+              <p class="dlabel">O que foi lido</p>
+              <div class="parsed" id="pasteParsed"></div>
+            </div>
+            <div class="drawer__ft">
+              <button class="abtn" type="button" data-close-drawer>Cancelar</button>
+              <button class="abtn abtn--go" type="button" id="btnSalvarResp">Salvar resposta</button>
+            </div>
+          </aside>
+
+          <!-- folha: fechar -->
+          <div class="sheet-wrap" id="sheetWrap" hidden>
+            <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle"></div>
+          </div>
+
+          <div class="toast" id="demoToast" role="status"></div>
+        </div>
+      </div>
+    </div>
+    <p class="demo__fine">Dados de exemplo. Nenhuma mensagem é enviada a partir desta página.</p>
+  </div>
+</section>
+
+<!-- DUAS FORMAS DE ENVIAR ================================================= -->
+<section class="section" id="envio" aria-labelledby="envio-title">
   <div class="wrap">
     <div class="section__head">
-      <span class="eyebrow">Experimente</span>
-      <h2 class="h-l" id="sim-title">Viva uma semana<br>em menos de um minuto.</h2>
-      <p class="lead">O celular ao lado é de verdade. Toque nos botões como faria no balcão. O relógio mede quanto tempo a semana inteira te custou.</p>
+      <h2 class="h-l" id="envio-title">Duas formas de enviar<br>a cotação.</h2>
+      <p class="lead">Na cotação e no fechamento, você escolhe por onde a mensagem sai. Dá para usar as duas na mesma semana.</p>
     </div>
-
-    <div class="sim__grid">
-      <aside class="sim__side" aria-label="Etapas da semana">
-        <div class="sim__steps" id="simSteps">
-          <div class="sim__step" data-step="0"><i></i>Segunda, 7h30 · Sua semana</div>
-          <div class="sim__step" data-step="1"><i></i>Pedido pronto ao representante</div>
-          <div class="sim__step" data-step="2"><i></i>Terça · O boleto vence amanhã</div>
-          <div class="sim__step" data-step="3"><i></i>Semana em dia</div>
-        </div>
-        <ol class="rules" id="simRules">
-          <li data-rule="0">Chega sem você pedir<small>Toda segunda às 7h30. Você não abre sistema nenhum.</small></li>
-          <li data-rule="1">No máximo dois botões<small>Uma tarefa por mensagem. Decidir é um toque, não um formulário.</small></li>
-          <li data-rule="2">O pedido sai do seu WhatsApp<small>O Acompanha só escreve. Você confere e envia na conversa que já tem com o Marcos.</small></li>
-          <li data-rule="3">Fecha o ciclo<small>Quando não há nada a fazer, a mensagem diz isso. A cabeça fica livre.</small></li>
-        </ol>
-      </aside>
-
-      <div class="sim__phone">
-        <div class="sim__glow" aria-hidden="true"></div>
-        <div class="phone" data-note="Botões de resposta do WhatsApp Business|Ações nativas do canal: a persona já sabe usar. Rótulos na voz dele ('Já paguei', 'Me lembra'), nunca status para gerenciar.">
-          <div class="phone__screen">
-            <div class="wa" id="simApp" aria-live="polite">
-              <div class="wa__status"><span id="simClock">7:30</span><span class="wa__status-icons"><i style="width:16px;height:9px"></i><i style="width:22px;height:10px;border-radius:3px"></i></span></div>
-              <div class="wa__head" id="simHead">
-                <button class="wa__back" id="simBack" aria-label="Voltar para o Acompanha">‹</button>
-                <span class="wa__avatar" id="simAvatar">A</span>
-                <div class="wa__who"><b id="simName">Acompanha</b><small id="simSub">Conta comercial</small></div>
-              </div>
-              <div class="wa__body" id="simBody"><div class="wa__spacer"></div></div>
-              <div class="wa__input"><div class="wa__field" id="simField">Mensagem</div><button class="wa__send" id="simSend" disabled aria-label="Enviar"><svg><use href="#i-send"/></svg></button></div>
-            </div>
+    <div class="ways">
+      <article class="way">
+        <div class="way__vis way__vis--acomp">
+          <div class="status-list">
+            <div class="srow"><span>Marcos · Quartzolit</span><span class="st st--ok"><svg><use href="#i-check"/></svg>Respondeu 10:58</span></div>
+            <div class="srow"><span>Rafael · Votorantim</span><span class="st"><svg><use href="#i-clock"/></svg>Lida 11:02</span></div>
+            <div class="srow"><span>Paulo · Itambé</span><span class="st st--ok"><svg><use href="#i-check"/></svg>Respondeu 11:01</span></div>
           </div>
         </div>
-      </div>
-
-      <aside class="sim__side">
-        <div class="clockcard">
-          <span class="clockcard__label">Sua semana levou</span>
-          <span class="clockcard__value" id="simTimer">0:00</span>
-          <span class="clockcard__note" id="simTimerNote">Comece tocando em um botão da mensagem.</span>
-          <div class="clockcard__bar"><i id="simBar"></i></div>
+        <h3>Pela conta do Acompanha</h3>
+        <p>A mensagem sai do número do Acompanha, em nome da sua loja. As respostas entram sozinhas na tabela e a situação de cada representante avança: enviada, lida, respondeu. Se alguém demora, um lembrete pronto está a um toque.</p>
+      </article>
+      <article class="way">
+        <div class="way__vis way__vis--manual">
+          <div class="msg msg--out"><p>Bom dia, Marcos. Fechamos o pedido: 60 sacos de cimento CP-II, 40 de argamassa AC-II e 24 rejuntes cinza. Consegue 38 no cimento?</p><time>11:14<span class="ticks">✓✓</span></time></div>
+          <div class="msg msg--in"><p>Consigo 38 se levar 80 sacos. Mando a nota hoje.</p><time>11:16</time></div>
         </div>
-        <div class="clockcard">
-          <span class="clockcard__label">Sem o Acompanha</span>
-          <span class="clockcard__value" style="color:rgba(255,255,255,.35)">~3h</span>
-          <span class="clockcard__note">Conferir notas, anotar vencimentos, contar estoque, ligar para o representante e juntar papel para a contadora.</span>
-        </div>
-        <button class="btn btn--ghost btn--sm sim__restart" id="simRestart" type="button">Recomeçar a semana</button>
-      </aside>
+        <h3>Pelo seu WhatsApp</h3>
+        <p>O Acompanha escreve e abre a conversa que você já tem com o representante. Você confere, envia e, se quiser, negocia ali mesmo. Para trazer a resposta, cole a mensagem: o app lê os preços e marca o que falta.</p>
+      </article>
     </div>
   </div>
 </section>
 
-<!-- 5 · TESTE DE 10 SEGUNDOS ============================================== -->
-<section class="section" id="teste" aria-labelledby="test-title">
+<!-- CONFIGURAÇÃO ========================================================= -->
+<section class="section setup-sec" id="configurar" aria-labelledby="setup-title">
+  <div class="wrap">
+    <div class="section__head">
+      <h2 class="h-l" id="setup-title">A configuração<br>é feita uma vez.</h2>
+      <p class="lead">A loja entra com e-mail e senha, no computador ou no celular. Depois são três passos: monitor de compras, representantes e avisos.</p>
+    </div>
+    <div class="setup">
+      <ol class="setup__steps" id="setupSteps">
+        <li><button type="button" class="sstep is-on" data-sstep="0"><span class="sstep__n">1</span><span><b>Crie a conta da loja</b><small>E-mail e senha. A mesma conta vale no app do celular e no computador.</small></span></button></li>
+        <li><button type="button" class="sstep" data-sstep="1"><span class="sstep__n">2</span><span><b>Cadastre o monitor de compras</b><small>CNPJ e certificado digital A1. O monitor passa a ler as notas fiscais emitidas para a loja.</small></span></button></li>
+        <li><button type="button" class="sstep" data-sstep="2"><span class="sstep__n">3</span><span><b>Vincule cada fornecedor ao representante</b><small>Os fornecedores vêm das notas. Você liga cada um ao contato do WhatsApp com quem já conversa.</small></span></button></li>
+        <li><button type="button" class="sstep" data-sstep="3"><span class="sstep__n">4</span><span><b>Escolha os avisos</b><small>O que chega no seu WhatsApp e quando.</small></span></button></li>
+      </ol>
+
+      <div class="setup__stage">
+        <div class="sview is-on" data-sview="0">
+          <div class="login">
+            <span class="logo"><span class="logo__mark"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span>acompanha</span>
+            <p class="login__t">Entrar na sua loja</p>
+            <label class="sfield"><span>E-mail</span><input type="email" value="carlos@casadoconstrutor.com.br" readonly tabindex="-1"></label>
+            <label class="sfield"><span>Senha</span><input type="password" value="12345678" readonly tabindex="-1"></label>
+            <button class="btn btn--primary" type="button" data-snext>Entrar</button>
+          </div>
+        </div>
+        <div class="sview" data-sview="1">
+          <div class="monitor">
+            <p class="monitor__t">Monitor de compras</p>
+            <div class="mrow2"><span>CNPJ</span><b>12.345.678/0001-90</b></div>
+            <div class="mrow2"><span>Certificado</span><b class="cert"><svg><use href="#i-file"/></svg>certificado-a1.pfx <em class="ok"><svg><use href="#i-check"/></svg>validado</em></b></div>
+            <div class="mread">
+              <div class="mread__top"><span id="monLabel">Lendo as notas da loja</span><b id="monCount">0</b></div>
+              <div class="mread__bar"><i id="monBar"></i></div>
+              <small>Notas dos últimos 6 meses. Os vencimentos e os fornecedores saem daqui.</small>
+            </div>
+            <button class="btn btn--dark btn--sm" type="button" data-snext>Continuar</button>
+          </div>
+        </div>
+        <div class="sview" data-sview="2">
+          <div class="link" id="linker" data-note="O fornecedor vem da nota, o contato vem do lojista|A marca e o histórico saem das notas fiscais. Quem atende a loja é uma pessoa, e só o lojista sabe quem é: por isso o vínculo é dele.">
+            <div class="link__cols">
+              <div class="link__col">
+                <p class="dlabel">Fornecedores das suas notas</p>
+                <div id="linkSup"></div>
+              </div>
+              <div class="link__col">
+                <p class="dlabel">Seus contatos do WhatsApp</p>
+                <div id="linkCon"></div>
+              </div>
+            </div>
+            <svg class="link__lines" id="linkLines" aria-hidden="true"></svg>
+            <p class="link__foot"><b id="linkCount">1 de 4</b> fornecedores com representante. <span id="linkHelp">Toque num fornecedor e depois no contato.</span></p>
+          </div>
+        </div>
+        <div class="sview" data-sview="3">
+          <div class="alerts">
+            <p class="monitor__t">Avisos no WhatsApp</p>
+            <label class="toggle-row"><span><b>Resumo da semana</b><small>Segunda, 7h30</small></span><input type="checkbox" checked><i></i></label>
+            <label class="toggle-row"><span><b>Aviso de boleto</b><small>Na véspera do vencimento</small></span><input type="checkbox" checked><i></i></label>
+            <label class="toggle-row"><span><b>Respostas de cotação</b><small>Quando um representante responder</small></span><input type="checkbox" checked><i></i></label>
+            <label class="toggle-row"><span><b>Notas à contadora</b><small>Dia 1, para a Joana Contabilidade</small></span><input type="checkbox"><i></i></label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTE DE DEZ SEGUNDOS ================================================ -->
+<section class="section" id="teste" aria-labelledby="test-title" style="padding-top:0">
   <div class="wrap test">
     <div class="section__head">
-      <span class="eyebrow">Teste de dez segundos</span>
-      <h2 class="h-l" id="test-title">Quanto sai do caixa<br>na quinta?</h2>
-      <p class="lead">Um critério de projeto: toda mensagem se lê em dez segundos. Duas rodadas, a mesma pergunta, os mesmos dados. Primeiro do jeito de sempre, depois do jeito do Acompanha.</p>
+      <h2 class="h-l" id="test-title">Quem fecha mais barato?<br>Você tem dez segundos.</h2>
+      <p class="lead">Mesma pergunta, mesmas três respostas, duas rodadas. Na primeira, as mensagens como chegam no WhatsApp. Na segunda, a tabela do Acompanha.</p>
     </div>
 
-    <div class="test__board" id="testBoard" data-note="Teste de usabilidade embutido|Um teste de primeira impressão (five-second test, de Perfetto e Fabricant) adaptado: em vez de lembrança, mede tempo e acerto numa tarefa real da persona.">
-      <!-- intro -->
+    <div class="test__board" id="testBoard" data-note="Teste embutido na página|Adaptação do five-second test (Christine Perfetti, User Interface Engineering; Paul Doncaster, The UX Five-Second Rules, 2014). Em vez de lembrança, mede tempo e acerto numa decisão real da persona. Serve como demonstração; a evidência virá da pesquisa com lojas.">
       <div class="test__screen test__intro" data-screen="intro">
-        <div class="test__rounds">
-          <span class="test__round-chip"><b>1</b>A planilha de sempre</span>
-          <span class="test__round-chip"><b>2</b>A mensagem do Acompanha</span>
-        </div>
-        <h3 class="h-m">Hoje é segunda, 8 de dezembro. Responda o mais rápido que conseguir.</h3>
+        <p class="test__order"><b>O pedido:</b> 60 sacos de cimento CP-II, 40 de argamassa AC-II e 24 rejuntes cinza.</p>
+        <h3 class="h-m">Qual representante entrega o pedido completo pelo menor total, já com frete?</h3>
         <button class="btn btn--dark" type="button" data-test-start>Começar a rodada 1 <svg class="arrow" width="18" height="18"><use href="#i-arrow"/></svg></button>
       </div>
-
-      <!-- rodada -->
       <div class="test__screen" data-screen="round" hidden>
         <div class="test__top">
-          <p class="test__q">Quanto sai do caixa na <span class="green">quinta-feira</span>?</p>
+          <p class="test__q">Quem entrega tudo pelo menor total, com frete?</p>
           <div class="test__timer">
             <svg class="test__ring" viewBox="0 0 44 44" aria-hidden="true"><circle class="bg" cx="22" cy="22" r="18"/><circle class="fg" cx="22" cy="22" r="18"/></svg>
             <span id="testTime">10,0</span>
@@ -288,103 +433,79 @@
         <div class="test__content" id="testContent"></div>
         <div class="test__options" id="testOptions"></div>
       </div>
-
-      <!-- entre rodadas -->
       <div class="test__screen test__intro" data-screen="between" hidden>
-        <span class="eyebrow" id="testBetweenTag">Rodada 1</span>
+        <p class="kicker" id="testBetweenTag">Rodada 1</p>
         <h3 class="h-m" id="testBetweenTitle"></h3>
-        <button class="btn btn--primary" type="button" data-test-next>Agora do jeito do Acompanha <svg class="arrow" width="18" height="18"><use href="#i-arrow"/></svg></button>
+        <button class="btn btn--primary" type="button" data-test-next>Rodada 2: a tabela <svg class="arrow" width="18" height="18"><use href="#i-arrow"/></svg></button>
       </div>
-
-      <!-- resultado -->
       <div class="test__screen test__result" data-screen="result" hidden>
-        <span class="eyebrow">Resultado</span>
         <h3 class="h-m" id="testHeadline"></h3>
         <div class="result-cols">
-          <div class="result-col"><span class="result-col__label">Na planilha</span><span class="result-col__time" id="r1t">-</span><span class="result-col__verdict" id="r1v"></span></div>
-          <div class="result-col result-col--win"><span class="result-col__label">No Acompanha</span><span class="result-col__time" id="r2t">-</span><span class="result-col__verdict" id="r2v"></span></div>
+          <div class="result-col"><span class="result-col__label">Mensagens do WhatsApp</span><span class="result-col__time" id="r1t">-</span><span class="result-col__verdict" id="r1v"></span></div>
+          <div class="result-col result-col--win"><span class="result-col__label">Tabela do Acompanha</span><span class="result-col__time" id="r2t">-</span><span class="result-col__verdict" id="r2v"></span></div>
         </div>
+        <p class="test__answer">Resposta: Marcos, R$ 4.320,00 com frete incluso. O Rafael cobra menos pelos itens, mas o frete de R$ 180,00 leva o total a R$ 4.370,00. O Paulo tem o menor preço, mas não tem o rejunte.</p>
         <button class="btn btn--ghost btn--sm" type="button" data-test-restart>Fazer de novo</button>
       </div>
     </div>
-    <p class="test__foot">Resposta certa: R$ 4.040,00. Dois boletos abertos vencem dia 11, a quinta. O de R$ 520,00 da Eternit já foi pago e não conta. Na planilha, você precisa converter datas em dias da semana, filtrar o que já foi pago e somar. Na mensagem, a conta já vem feita.</p>
   </div>
 </section>
 
-<!-- 6 · RITMO (horizontal) ============================================== -->
+<!-- RITMO ================================================================ -->
 <section class="rhythm" id="ritmo" aria-labelledby="rhythm-title">
   <div class="rhythm__pin">
     <div class="wrap rhythm__head">
-      <div class="section__head" style="margin:0">
-        <span class="eyebrow">Como chega</span>
-        <h2 class="h-l" id="rhythm-title">Do dia da instalação<br>ao dia 1 do mês.</h2>
-      </div>
-      <p class="lead" style="max-width:24em">Hoje, amanhã, quinta. Nunca trimestre, nunca ranking. Cada coisa chega no momento em que serve para alguma coisa.</p>
+      <h2 class="h-l" id="rhythm-title">Uma semana<br>com o Acompanha.</h2>
+      <p class="lead">O app guarda o pedido, a cotação e os boletos. O WhatsApp avisa quando há algo para decidir.</p>
     </div>
     <div class="rhythm__track" id="rhythmTrack">
       <article class="rcard rcard--dark">
-        <div class="rcard__when"><span>Instalação</span><b>0</b></div>
-        <h3>Sem login. Só o número do seu WhatsApp.</h3>
-        <p>O técnico instala o monitor com o certificado da loja. Você informa para onde mandar. Pronto.</p>
-        <div class="rcard__preview">
-          <div class="msg msg--in"><p>Pronto, <span data-p="nome">Carlos</span>. O monitor já está lendo as notas da sua loja.</p><time>14:12</time></div>
-        </div>
-      </article>
-      <article class="rcard" data-note="Primeiro valor no mesmo dia|Time to value medido em horas. Antes de qualquer tutorial, o lojista já recebe algo útil: os boletos que vencem na semana.">
-        <div class="rcard__when"><span>No mesmo dia</span><b>1</b></div>
-        <h3>A primeira entrega vem antes de qualquer explicação.</h3>
-        <p>Os boletos encontrados nas suas notas e o maior da semana. Um botão: me avise toda segunda.</p>
-        <div class="rcard__preview">
-          <div class="msg msg--in"><p>Encontramos 12 boletos a pagar. 4 vencem esta semana, o maior na quinta: Quartzolit, R$ 3.180,00.</p><time>14:12</time></div>
-          <div class="msg-actions"><button class="wa-btn" tabindex="-1">Me avise toda segunda</button></div>
-        </div>
+        <div class="rcard__when"><span>Primeiro dia</span><b>Seg</b></div>
+        <h3>Conta criada, monitor cadastrado.</h3>
+        <p>O monitor começa a ler as notas. No mesmo dia, os boletos encontrados já aparecem em A pagar.</p>
+        <div class="rcard__preview"><div class="msg msg--in"><p>Pronto, <span data-p="nome">Carlos</span>. Encontramos 12 boletos a pagar. 4 vencem esta semana, o maior na quinta: Quartzolit, R$ 3.180,00.</p><time>14:12</time></div></div>
       </article>
       <article class="rcard">
         <div class="rcard__when"><span>Toda segunda</span><b>7h30</b></div>
-        <h3>O que vence, o que repor e um único ponto de atenção.</h3>
-        <p>Chega antes de você abrir a loja. Lê em dez segundos, pede no máximo uma ação.</p>
-        <div class="rcard__preview">
-          <div class="msg msg--in"><p class="h">Sua semana</p><p>4 boletos · R$ 6.520<br>Quinta é o dia mais pesado: R$ 4.040.</p><time>07:30</time></div>
-          <div class="msg-actions"><button class="wa-btn" tabindex="-1">Montar pedido</button></div>
-        </div>
+        <h3>O resumo da semana chega no WhatsApp.</h3>
+        <p>O que vence, o que está perto de acabar e um único ponto de atenção.</p>
+        <div class="rcard__preview"><div class="msg msg--in"><p><b>Sua semana</b><br>4 boletos · R$ 6.520,00<br>Quinta é o dia mais pesado: R$ 4.040,00.</p><time>07:30</time></div><div class="msg-actions"><span class="wa-btn">Abrir no app</span></div></div>
       </article>
       <article class="rcard">
-        <div class="rcard__when"><span>Durante a semana</span><b>Qua</b></div>
-        <h3>Nota nova chega com o resumo junto.</h3>
-        <p>Quantos boletos, quando vencem e se o prazo do fornecedor mudou desde a última compra.</p>
-        <div class="rcard__preview">
-          <div class="msg msg--in"><p>Chegou nota da Tigre. 3 boletos: 30, 45 e 60 dias. O primeiro vence em 9 de janeiro. Da última vez, a Tigre te deu 28 dias.</p><time>10:05</time></div>
-        </div>
+        <div class="rcard__when"><span>Quando vai faltar</span><b>Ter</b></div>
+        <h3>O pedido chega montado.</h3>
+        <p>Itens e quantidades pelo seu ritmo de compra. Você ajusta e decide: cotar ou enviar aos de sempre.</p>
+        <div class="rcard__preview rcard__preview--app"><div class="rapp"><b>Reposição para sexta</b><span>3 itens · 2 acabam antes de sexta</span><em>Pedir cotação</em></div></div>
       </article>
       <article class="rcard">
-        <div class="rcard__when"><span>Quando vai faltar</span><b>Qui</b></div>
-        <h3>Pedido pronto, no seu ritmo de compra.</h3>
-        <p>Parte da sua última compra de cada item. Chega antes do item acabar, nunca depois.</p>
-        <div class="rcard__preview">
-          <div class="msg msg--in"><p>Pedido para a Quartzolit, pelas suas últimas compras. Confira e encaminhe.</p><time>07:42</time></div>
-          <div class="msg-actions"><button class="wa-btn" tabindex="-1">Encaminhar ao representante</button></div>
-        </div>
+        <div class="rcard__when"><span>Na cotação</span><b>Qua</b></div>
+        <h3>As respostas entram na tabela.</h3>
+        <p>Cada representante vira uma coluna. Quem não tem um item aparece em laranja.</p>
+        <div class="rcard__preview"><div class="msg msg--in"><p>O Paulo respondeu: R$ 3.830,00 com frete, 2 de 3 itens. Falta o rejunte cinza.</p><time>11:01</time></div><div class="msg-actions"><span class="wa-btn">Comparar respostas</span></div></div>
       </article>
-      <article class="rcard rcard--dark" style="margin-right: var(--gutter)">
+      <article class="rcard">
+        <div class="rcard__when"><span>Depois de fechar</span><b>Qui</b></div>
+        <h3>O boleto entra em A pagar na data certa.</h3>
+        <p>A confirmação vai ao representante escolhido e os outros recebem um agradecimento.</p>
+        <div class="rcard__preview rcard__preview--app"><div class="rapp"><b>Quartzolit · R$ 4.320,00</b><span>Boleto · vence 24 jan</span><em class="rapp__ok">Em A pagar</em></div></div>
+      </article>
+      <article class="rcard rcard--dark rcard--last">
         <div class="rcard__when"><span>Dia 1</span><b>08:00</b></div>
-        <h3>O mês fecha sozinho com a contadora.</h3>
-        <p>As notas do mês vão direto para ela. Você só fica sabendo que foi.</p>
-        <div class="rcard__preview">
-          <div class="msg msg--in"><p>Novembro fechado. 47 notas foram enviadas para a Joana, sua contadora. Nada a fazer.</p><time>08:00</time></div>
-        </div>
+        <h3>As notas do mês vão para a contadora.</h3>
+        <p>Você só fica sabendo que foram.</p>
+        <div class="rcard__preview"><div class="msg msg--in"><p>Novembro fechado. 47 notas foram enviadas para a Joana, sua contadora. Nada a fazer.</p><time>08:00</time></div></div>
       </article>
     </div>
     <div class="rhythm__progress" aria-hidden="true"><i id="rhythmBar"></i></div>
   </div>
 </section>
 
-<!-- 7 · PAINEL =========================================================== -->
+<!-- PAINEL SEMANA ======================================================== -->
 <section class="section panel-sec" id="painel" aria-labelledby="panel-title">
   <div class="wrap">
     <div class="section__head">
-      <span class="eyebrow">O painel</span>
-      <h2 class="h-l" id="panel-title">O painel é o<br>caderno da semana.</h2>
-      <p class="lead">Quando quiser ver tudo junto. Mesmas tarefas, mesma linguagem, mais espaço. Experimente: marque o boleto como pago e envie o pedido.</p>
+      <h2 class="h-l" id="panel-title">O caixa da semana,<br>a partir das notas.</h2>
+      <p class="lead">A tela Semana mostra o que vence e o que repor, dia a dia. Marque o boleto como pago e envie o pedido para ver a tela fechar.</p>
     </div>
 
     <div class="panel-sec__stage">
@@ -392,7 +513,8 @@
         <div class="browser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="browser__url">app.acompanha.com.br/semana</span></div>
         <div class="app">
           <div class="app__side" aria-hidden="true">
-            <span class="app__logo">CB</span>
+            <span class="app__logo" data-p-logo>CC</span>
+            <span class="app__nav"><svg><use href="#i-home"/></svg></span>
             <span class="app__nav is-on"><svg><use href="#i-cal"/></svg></span>
             <span class="app__nav"><svg><use href="#i-wallet"/></svg></span>
             <span class="app__nav"><svg><use href="#i-box"/></svg></span>
@@ -406,43 +528,29 @@
                 <h3><span id="greeting">Boa tarde</span>, <span data-p="nome">Carlos</span></h3>
                 <p>Segunda, 8 de dezembro</p>
               </div>
-
-              <div class="card" id="todayCard" data-note="Para hoje e amanhã|Só o que pede ação nas próximas 48 horas. Uma ação primária verde por linha, a secundária neutra.">
+              <div class="card" id="todayCard">
                 <p class="card__title">Para hoje e amanhã</p>
                 <div class="task" data-task="boleto">
-                  <div>
-                    <div class="task__t">Amanhã vence o boleto da Votorantim</div>
-                    <div class="task__s">R$ 1.240,00 · da nota 99102</div>
-                  </div>
-                  <div class="task__acts">
-                    <button class="abtn" type="button" data-remind>Me lembra amanhã</button>
-                    <button class="abtn abtn--go" type="button" data-done="Pago hoje">Já paguei</button>
-                  </div>
-                  <span class="task__done"><svg width="18" height="18"><use href="#i-check"/></svg><span>Pago hoje</span></span>
+                  <div><div class="task__t">Amanhã vence o boleto da Votorantim</div><div class="task__s">R$ 1.240,00 · da nota 99102</div></div>
+                  <div class="task__acts"><button class="abtn" type="button" data-remind>Me lembra amanhã</button><button class="abtn abtn--go" type="button" data-done>Já paguei</button></div>
+                  <span class="task__done"><svg width="18" height="18"><use href="#i-check"/></svg>Pago hoje</span>
                 </div>
                 <div class="task" data-task="pedido">
-                  <div>
-                    <div class="task__t">Pedido pronto para o Marcos, da Quartzolit</div>
-                    <div class="task__s">Argamassa e rejunte acabam até quinta.</div>
-                  </div>
-                  <div class="task__acts">
-                    <button class="abtn" type="button" data-remind>Ver itens</button>
-                    <button class="abtn abtn--go" type="button" data-done="Enviado ao Marcos">Enviar pedido</button>
-                  </div>
-                  <span class="task__done"><svg width="18" height="18"><use href="#i-check"/></svg><span>Enviado ao Marcos</span></span>
+                  <div><div class="task__t">Pedido pronto para o Marcos, da Quartzolit</div><div class="task__s">Argamassa e rejunte acabam até quinta.</div></div>
+                  <div class="task__acts"><button class="abtn" type="button" data-remind>Ver itens</button><button class="abtn abtn--go" type="button" data-done>Enviar pedido</button></div>
+                  <span class="task__done"><svg width="18" height="18"><use href="#i-check"/></svg>Enviado ao Marcos</span>
                 </div>
                 <div class="allclear">
                   <span class="allclear__check"><svg><use href="#i-check"/></svg></span>
                   <div><b>Semana em dia</b><span>O boleto está pago e o pedido foi enviado. Nada para você fazer.</span></div>
                 </div>
               </div>
-
               <div class="card">
                 <div class="week-head">
                   <p class="card__title">Esta semana saem <b id="weekTotal">R$ 6.520,00</b> do caixa, em <span id="weekCount">4 boletos</span>.</p>
-                  <a href="#painel">Ver em A pagar →</a>
+                  <span class="week-head__link">Ver em A pagar</span>
                 </div>
-                <div class="days" data-note="Caixa da semana|Segunda a sexta, nunca o mês. O dia mais pesado ganha a única cor de alerta da tela: laranja para o que vence logo.">
+                <div class="days" data-lenis-prevent data-note="Semana, nunca mês|Segunda a sexta da semana corrente. O dia mais pesado recebe a única cor de alerta da tela: laranja para o que vence logo, verde para o que está feito.">
                   <div class="dayc"><span class="dayc__d">Seg 8 <small>hoje</small></span><span class="dayc__v">Nada vence</span></div>
                   <div class="dayc" id="dayTer"><span class="dayc__d">Ter 9</span><span class="dayc__v">R$ 1.240,00</span><span class="dayc__tip">Votorantim · nota 99102 · parcela 1 de 2</span></div>
                   <div class="dayc"><span class="dayc__d">Qua 10</span><span class="dayc__v">Nada vence</span></div>
@@ -450,31 +558,27 @@
                   <div class="dayc"><span class="dayc__d">Sex 12</span><span class="dayc__v">R$ 1.240,00</span><span class="dayc__tip">Votorantim · nota 98877 · parcela 2 de 2</span></div>
                 </div>
               </div>
-
-              <div class="card closed">
-                <div><b>Novembro fechado com a Joana Contabilidade</b><span>47 notas enviadas à contadora.</span></div>
-              </div>
             </div>
           </div>
         </div>
       </div>
 
       <div class="panel-sec__mobile" aria-hidden="true">
-        <div class="phone">
+        <div class="phone phone--s">
           <div class="phone__screen">
             <div class="mapp">
               <div class="mapp__status"><span>9:41</span><span>●●●</span></div>
-              <div class="mapp__views" id="mviews">
+              <div class="mapp__views">
                 <div class="mview" data-view="0">
                   <span class="mview__date">Segunda, 8 de dezembro</span>
                   <h4>Semana</h4>
                   <p>4 boletos vencem esta semana e 2 itens estão perto de acabar.</p>
                   <div class="mcard"><small>Boleto · Votorantim</small><b>Vence amanhã: R$ 1.240,00</b><span class="mpill">Já paguei</span></div>
-                  <div class="mcard"><small>Pedido · Quartzolit</small><b>Pedido pronto para o Marcos</b><span class="mpill">Enviar pedido</span></div>
+                  <div class="mcard"><small>Pedido · Quartzolit</small><b>Pedido pronto para o Marcos</b><span class="mpill">Pedir cotação</span></div>
                 </div>
                 <div class="mview" data-view="1">
                   <h4>A pagar</h4>
-                  <div class="mcard"><small>em 4 boletos de 3 fornecedores</small><b style="font-size:24px">R$ 6.520,00</b></div>
+                  <div class="mcard"><small>em 4 boletos de 3 fornecedores</small><b style="font-size:22px">R$ 6.520,00</b></div>
                   <div class="mrow"><span>Ter · Votorantim</span><span>R$ 1.240,00</span></div>
                   <div class="mrow"><span>Qui · Quartzolit</span><span>R$ 3.180,00</span></div>
                   <div class="mrow"><span>Qui · Tigre</span><span>R$ 860,00</span></div>
@@ -482,14 +586,14 @@
                 </div>
                 <div class="mview" data-view="2">
                   <h4>Reposição</h4>
-                  <p>Montados pelo seu ritmo de compra. Confira e envie.</p>
+                  <p>Montada pelo seu ritmo de compra.</p>
+                  <div class="mrow"><span>Cimento CP-II 50 kg</span><span>60 sacos</span></div>
                   <div class="mrow"><span>Argamassa AC-II 20 kg</span><span>40 sacos</span></div>
                   <div class="mrow"><span>Rejunte cinza 1 kg</span><span>24 un</span></div>
-                  <div class="mrow"><span>Rejunte branco 1 kg</span><span>12 un</span></div>
-                  <span class="mpill" style="justify-self:stretch;text-align:center;justify-content:center">Enviar pedido ao Marcos</span>
+                  <span class="mpill" style="justify-self:stretch;justify-content:center">Pedir cotação</span>
                 </div>
               </div>
-              <div class="mtabs" id="mtabs">
+              <div class="mtabs">
                 <span class="mtabs__blob" id="mblob"></span>
                 <button class="mtab is-on" data-tab="0" tabindex="-1"><svg><use href="#i-cal"/></svg>Semana</button>
                 <button class="mtab" data-tab="1" tabindex="-1"><svg><use href="#i-wallet"/></svg>A pagar</button>
@@ -504,45 +608,41 @@
   </div>
 </section>
 
-<!-- 8 · CALCULADORA ====================================================== -->
-<section class="section" id="tempo" aria-labelledby="calc-title" style="padding-top: clamp(140px, 16vw, 240px)">
+<!-- CALCULADORA ========================================================= -->
+<section class="section" id="tempo" aria-labelledby="calc-title" style="padding-top: clamp(140px, 16vw, 220px)">
   <div class="wrap">
     <div class="section__head">
-      <span class="eyebrow">Seu tempo</span>
-      <h2 class="h-l" id="calc-title">Quantas segundas<br>voltam para você?</h2>
-      <p class="lead">Ajuste para o tamanho da sua loja. A conta usa tempos médios por tarefa, que você pode conferir abaixo.</p>
+      <h2 class="h-l" id="calc-title">Quanto tempo<br>volta para o balcão.</h2>
+      <p class="lead">Ajuste para o tamanho da sua loja. A conta usa tempos médios por tarefa, abertos logo abaixo.</p>
     </div>
     <div class="calc">
       <div class="calc__inputs">
         <div class="range">
           <div class="range__top"><label class="range__label" for="rNotas">Notas de compra por mês</label><output class="range__value" id="oNotas">60</output></div>
           <input type="range" id="rNotas" min="10" max="300" step="5" value="60">
-          <small>Cada nota tem boletos para anotar e conferir.</small>
         </div>
         <div class="range">
-          <div class="range__top"><label class="range__label" for="rPedidos">Pedidos a representantes por semana</label><output class="range__value" id="oPedidos">4</output></div>
-          <input type="range" id="rPedidos" min="1" max="20" step="1" value="4">
-          <small>Contar o que falta, ligar, ditar, anotar.</small>
+          <div class="range__top"><label class="range__label" for="rCot">Cotações por semana</label><output class="range__value" id="oCot">3</output></div>
+          <input type="range" id="rCot" min="1" max="15" step="1" value="3">
         </div>
         <div class="range">
           <div class="range__top"><label class="range__label" for="rBoletos">Boletos por semana</label><output class="range__value" id="oBoletos">6</output></div>
           <input type="range" id="rBoletos" min="1" max="40" step="1" value="6">
-          <small>Lembrar, separar e não deixar vencer.</small>
         </div>
       </div>
       <div class="calc__out" aria-live="polite">
         <div class="dots" aria-hidden="true"></div>
         <div>
           <div class="calc__big"><span id="calcHours">0</span><small>horas por ano</small></div>
-          <p class="calc__sub">Isso equivale a <b id="calcMondays">0</b> segundas-feiras inteiras de trabalho, de 9 horas cada, que voltam para o balcão.</p>
+          <p class="calc__sub">O equivalente a <b id="calcDays">0</b> dias de trabalho de 9 horas.</p>
         </div>
         <div class="mondays" id="mondays" aria-hidden="true"></div>
         <details class="calc__fine">
           <summary>Como a conta é feita</summary>
           <ul>
-            <li>Nota: 3 min para conferir e anotar os boletos. Com o Acompanha, zero.</li>
-            <li>Pedido: 20 min entre contar, ligar e anotar. Com o Acompanha, 2 min para conferir e encaminhar.</li>
-            <li>Boleto: 4 min para lembrar e separar. Com o Acompanha, 30 s para tocar em "Já paguei".</li>
+            <li>Nota: 3 min para conferir e anotar os boletos. Com o Acompanha, nada.</li>
+            <li>Cotação: 45 min entre três conversas, anotar e comparar. Com o Acompanha, 5 min.</li>
+            <li>Boleto: 4 min para lembrar e separar. Com o Acompanha, 30 s.</li>
             <li>Fechamento do mês com a contadora: 90 min. Com o Acompanha, 5 min.</li>
             <li>Estimativa ilustrativa. Os tempos reais serão medidos na pesquisa com lojas.</li>
           </ul>
@@ -552,103 +652,98 @@
   </div>
 </section>
 
-<!-- 9 · VOCABULÁRIO + PRINCÍPIOS ======================================== -->
-<section class="section" id="principios" aria-labelledby="vocab-title" style="padding-top:0">
+<!-- VOCABULÁRIO ========================================================== -->
+<section class="section" id="vocabulario" aria-labelledby="vocab-title" style="padding-top:0">
   <div class="wrap">
     <div class="section__head">
-      <span class="eyebrow">A língua do balcão</span>
-      <h2 class="h-l" id="vocab-title">A gente fala<br>do jeito que você fala.</h2>
+      <h2 class="h-l" id="vocab-title">Os nomes que<br>a loja já usa.</h2>
     </div>
-    <div class="vocab" id="vocab">
+    <div class="vocab" id="vocab" data-note="Vocabulário como decisão de produto|Base: Scarcity, de Mullainathan e Shafir (2013), sobre como a escassez estreita a atenção para o curto prazo, e o modelo de comportamento de BJ Fogg: motivação, capacidade e gatilho no mesmo momento. Também a segunda heurística de Nielsen (1994), correspondência entre o sistema e o mundo real: termo familiar reduz o esforço de cada decisão.">
       <div class="vrow"><span class="vrow__old">Duplicatas</span><span class="vrow__arrow"><svg><use href="#i-arrow"/></svg></span><span class="vrow__new"><span>A pagar</span></span></div>
       <div class="vrow"><span class="vrow__old">Sugestão de compra</span><span class="vrow__arrow"><svg><use href="#i-arrow"/></svg></span><span class="vrow__new"><span>Pedido pronto</span></span></div>
+      <div class="vrow"><span class="vrow__old">Solicitação de orçamento</span><span class="vrow__arrow"><svg><use href="#i-arrow"/></svg></span><span class="vrow__new"><span>Pedir cotação</span></span></div>
       <div class="vrow"><span class="vrow__old">Fornecedor</span><span class="vrow__arrow"><svg><use href="#i-arrow"/></svg></span><span class="vrow__new"><span>Marcos, da Quartzolit</span></span></div>
-      <div class="vrow"><span class="vrow__old">Enviar ao fornecedor</span><span class="vrow__arrow"><svg><use href="#i-arrow"/></svg></span><span class="vrow__new"><span>Encaminhar</span></span></div>
       <div class="vrow"><span class="vrow__old">Status: liquidado</span><span class="vrow__arrow"><svg><use href="#i-arrow"/></svg></span><span class="vrow__new"><span>Já paguei</span></span></div>
       <div class="vrow"><span class="vrow__old">Nenhuma pendência</span><span class="vrow__arrow"><svg><use href="#i-arrow"/></svg></span><span class="vrow__new"><span>Nada para você fazer</span></span></div>
     </div>
-
-    <div class="section__head" style="margin-top: clamp(120px, 14vw, 200px)">
-      <span class="eyebrow">Quatro regras</span>
-      <h2 class="h-l">Toda mensagem<br>passa por quatro regras.</h2>
-    </div>
-    <div class="principles" id="principles">
-      <article class="pcard">
-        <span class="pcard__n">01</span>
-        <h3>Chega sem pedir.</h3>
-        <p>Você não precisa lembrar de abrir nada. O Acompanha vem até você, no canal que você já olha cem vezes por dia.</p>
-      </article>
-      <article class="pcard">
-        <span class="pcard__n">10s</span>
-        <h3>Lê em dez segundos.</h3>
-        <p>Contagem e valores da sua loja. Hoje, amanhã, quinta. Nunca gráfico para interpretar.</p>
-      </article>
-      <article class="pcard">
-        <span class="pcard__n">1</span>
-        <h3>Pede uma ação.</h3>
-        <p>Uma tarefa por mensagem e no máximo dois botões. Decidir vira um toque.</p>
-      </article>
-      <article class="pcard" data-note="Cor com função|Laranja para o que vence logo, verde para o que está feito e vermelho só no ponto de pendência. A cor nunca decora.">
-        <span class="pcard__n">✓</span>
-        <h3>Resolve algo desta semana.</h3>
-        <p>E quando está tudo feito, diz isso. A cor só aparece quando significa alguma coisa.</p>
-        <div class="pcard__demo colorkey">
-          <span class="tag--orange"><i style="background:var(--orange)"></i>Vence logo</span>
-          <span class="tag--green"><i style="background:var(--green)"></i>Feito</span>
-          <span style="background:#fdecec;color:#b42318"><i style="background:var(--red)"></i>Pendência</span>
-        </div>
-      </article>
-    </div>
-    <p class="refs">Fundamentos: <cite>Scarcity: Why Having Too Little Means So Much</cite>, de Sendhil Mullainathan e Eldar Shafir (2013), sobre como a escassez estreita a atenção para o curto prazo; e o Modelo de Comportamento de BJ Fogg (<cite>Tiny Habits</cite>, 2019), segundo o qual a ação acontece quando motivação, capacidade e gatilho coincidem no mesmo momento.</p>
   </div>
 </section>
 
-<!-- 10 · CONFIANÇA ======================================================= -->
-<section class="section" aria-labelledby="trust-title" style="padding-top:0">
+<!-- PLANOS =============================================================== -->
+<section class="section" id="planos" aria-labelledby="plans-title" style="padding-top:0">
   <div class="wrap">
     <div class="section__head">
-      <span class="eyebrow">Confiança</span>
-      <h2 class="h-l" id="trust-title">Nada sai<br>sem você conferir.</h2>
+      <h2 class="h-l" id="plans-title">Planos.</h2>
+      <p class="lead">O plano básico cobre a rotina de compra da loja pequena. O completo acrescenta as análises de preço e margem.</p>
     </div>
-    <div class="trust">
-      <div class="trust__item">
-        <span class="trust__icon"><svg><use href="#i-store"/></svg></span>
-        <h3>Só os dados da sua loja.</h3>
-        <p>Os números vêm das suas notas fiscais. Preço de outras lojas não aparece, e o que você pagou não sai daqui.</p>
-      </div>
-      <div class="trust__item">
-        <span class="trust__icon"><svg><use href="#i-eye"/></svg></span>
-        <h3>Você confere cada pedido.</h3>
-        <p>O pedido chega montado, com quantidades ajustáveis. Nada é enviado ao representante sem o seu toque.</p>
-      </div>
-      <div class="trust__item">
-        <span class="trust__icon"><svg><use href="#i-whats"/></svg></span>
-        <h3>Sai do seu WhatsApp.</h3>
-        <p>O pedido vai na conversa que você já tem com o Marcos. O Acompanha só escreve. A relação continua sendo sua.</p>
-      </div>
+    <div class="plans">
+      <article class="plan">
+        <h3>Básico</h3>
+        <p class="plan__for">Para quem compra de poucos fornecedores e quer parar de fazer conta no caderno.</p>
+        <ul>
+          <li>Pedido montado pelo ritmo de compra</li>
+          <li>Cotação com seus representantes e comparação lado a lado</li>
+          <li>Envio pelo seu WhatsApp ou pelo número do Acompanha</li>
+          <li>Semana e A pagar, com os boletos das notas</li>
+          <li>Resumo da semana e avisos no WhatsApp</li>
+          <li>Notas enviadas à contadora todo dia 1</li>
+        </ul>
+        <a class="btn btn--dark" href="#demonstracao">Agendar demonstração</a>
+      </article>
+      <article class="plan plan--full">
+        <h3>Completo</h3>
+        <p class="plan__for">Para quem quer saber se está comprando e vendendo no preço certo.</p>
+        <ul>
+          <li>Tudo do plano básico</li>
+          <li>Setores e faixa ideal de preço</li>
+          <li>Cestas, categorias e rankings</li>
+          <li>Calculadora de margem e rentabilidade</li>
+          <li>Créditos de IVA</li>
+          <li>Assistente de IA</li>
+        </ul>
+        <a class="btn btn--ghost" href="#demonstracao">Falar com a equipe</a>
+      </article>
+    </div>
+    <p class="plans__fine">Valores apresentados na demonstração, conforme o tamanho da loja.</p>
+  </div>
+</section>
+
+<!-- PERGUNTAS ============================================================ -->
+<section class="section" id="perguntas" aria-labelledby="faq-title" style="padding-top:0">
+  <div class="wrap faq-grid">
+    <div class="section__head" style="margin:0">
+      <h2 class="h-l" id="faq-title">Perguntas<br>frequentes.</h2>
+    </div>
+    <div class="faq" id="faq">
+      <details><summary>Preciso de certificado digital?<svg><use href="#i-plus"/></svg></summary><div class="faq__a"><p>Sim, o certificado A1 da loja. É com ele que o monitor de compras lê as notas fiscais emitidas para o seu CNPJ. O cadastro é feito uma vez, na configuração.</p></div></details>
+      <details><summary>O representante precisa instalar alguma coisa?<svg><use href="#i-plus"/></svg></summary><div class="faq__a"><p>Não. Ele recebe a cotação no WhatsApp e responde como já responde hoje, com texto, foto ou áudio transcrito. O Acompanha organiza a resposta do seu lado.</p></div></details>
+      <details><summary>Qual a diferença entre enviar pelo meu WhatsApp e pelo número do Acompanha?<svg><use href="#i-plus"/></svg></summary><div class="faq__a"><p>Pelo seu WhatsApp, a mensagem abre pronta na conversa que você já tem e você cola a resposta no app. Não tem custo e é o melhor caminho para negociar. Pelo número do Acompanha, enviamos em nome da loja e as respostas entram sozinhas na tabela.</p></div></details>
+      <details><summary>E se um representante não responder?<svg><use href="#i-plus"/></svg></summary><div class="faq__a"><p>Depois de algumas horas, o Acompanha oferece duas saídas: lembrar o representante com uma mensagem curta e pronta, ou comparar só com quem respondeu.</p></div></details>
+      <details><summary>Os preços que eu pago aparecem para outras lojas?<svg><use href="#i-plus"/></svg></summary><div class="faq__a"><p>Não. Os números do plano básico vêm só das notas da sua loja, e o preço que você paga não é mostrado a ninguém.</p></div></details>
+      <details><summary>Funciona no celular?<svg><use href="#i-plus"/></svg></summary><div class="faq__a"><p>Sim. O app tem versão para celular e para computador, com a mesma conta. O pedido começado no balcão pode ser fechado no escritório.</p></div></details>
+      <details><summary>Posso enviar o pedido sem cotar?<svg><use href="#i-plus"/></svg></summary><div class="faq__a"><p>Pode. Em Enviar aos de sempre, cada item vai para o representante da última compra, agrupado por conversa, sem comparação.</p></div></details>
     </div>
   </div>
 </section>
 
-<!-- 11 · CTA ============================================================ -->
-<section class="cta section" id="comecar" aria-labelledby="cta-title">
+<!-- CTA ================================================================== -->
+<section class="cta section" id="demonstracao" aria-labelledby="cta-title">
   <div class="wrap cta__grid">
     <div class="section__head" style="margin:0">
-      <span class="eyebrow" style="color:rgba(255,255,255,.6)">Comece hoje</span>
-      <h2 class="h-l" id="cta-title">A próxima segunda<br>pode chegar <span class="green">resolvida.</span></h2>
-      <p class="lead">Instale o monitor e informe o seu WhatsApp. O primeiro resumo sai com as primeiras notas, ou em até 48 horas com a importação.</p>
+      <h2 class="h-l" id="cta-title">Veja o Acompanha com as notas da sua loja.</h2>
+      <p class="lead">Em 30 minutos, mostramos a cotação, a semana e a configuração com dados reais. Se fizer sentido, a loja já sai configurada.</p>
     </div>
     <form class="form" id="ctaForm" novalidate>
-      <div class="form__fields" style="display:grid;gap:14px">
+      <div class="form__fields">
         <div class="field"><label for="fNome">Seu nome</label><input id="fNome" name="nome" autocomplete="given-name" placeholder="Carlos" required></div>
         <div class="field"><label for="fLoja">Nome da loja</label><input id="fLoja" name="loja" autocomplete="organization" placeholder="Casa do Construtor" required></div>
         <div class="field"><label for="fZap">WhatsApp</label><input id="fZap" name="zap" type="tel" inputmode="tel" autocomplete="tel" placeholder="(47) 9 9999-9999"></div>
-        <button class="btn btn--primary" type="submit">Quero o Acompanha na minha loja</button>
-        <p class="form__fine">Protótipo de portfólio: nada é enviado. Os dados ficam só neste navegador.</p>
+        <button class="btn btn--primary" type="submit">Agendar demonstração</button>
+        <p class="form__fine">Página de portfólio: nada é enviado. Os dados ficam só neste navegador.</p>
       </div>
       <div class="form__done" aria-live="polite">
         <div class="form__done-chat" id="doneChat"></div>
-        <button class="btn btn--ghost btn--sm" type="button" data-form-reset style="color:#fff;border-color:rgba(255,255,255,.2)">Editar dados</button>
+        <button class="btn btn--ghost btn--sm" type="button" data-form-reset>Editar dados</button>
       </div>
     </form>
   </div>
@@ -662,21 +757,31 @@
     <div class="footer__row">
       <span>Acompanha · plano básico · proposta v0.3</span>
       <span>Produto e design: lucas von</span>
-      <a href="#top">Voltar ao topo ↑</a>
+      <a href="#top">Voltar ao topo</a>
     </div>
   </div>
 </footer>
 
-<!-- Personalização --------------------------------------------------- -->
 <dialog class="dialog" id="personalDialog" aria-labelledby="pd-title">
   <form method="dialog" id="personalForm">
-    <h3 id="pd-title">Veja com a sua loja</h3>
-    <p>A página inteira passa a usar o seu nome e o da sua loja. Fica só no seu navegador.</p>
+    <h3 id="pd-title">Ver com a sua loja</h3>
+    <p>A página passa a usar o seu nome e o da loja. Fica só neste navegador.</p>
     <div class="field"><label for="pNome">Seu nome</label><input id="pNome" autocomplete="given-name" placeholder="Carlos"></div>
     <div class="field"><label for="pLoja">Nome da loja</label><input id="pLoja" autocomplete="organization" placeholder="Casa do Construtor"></div>
     <div class="dialog__acts">
       <button class="btn btn--ghost btn--sm" value="cancel" formnovalidate>Cancelar</button>
       <button class="btn btn--dark btn--sm" value="ok">Aplicar</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="dialog" id="loginDialog" aria-labelledby="ld-title">
+  <form method="dialog">
+    <h3 id="ld-title">Entrar</h3>
+    <p>Nesta página de portfólio, o login leva à configuração mostrada mais abaixo.</p>
+    <div class="dialog__acts">
+      <button class="btn btn--ghost btn--sm" value="cancel">Fechar</button>
+      <button class="btn btn--dark btn--sm" value="ok">Ver a configuração</button>
     </div>
   </form>
 </dialog>
