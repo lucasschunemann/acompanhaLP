@@ -155,88 +155,54 @@
   const quoteMsg = (rep, items = active()) => `Bom dia, ${rep.name}. Cotação da ${P.loja}:\n${items.map((i) => `${i.q} ${i.unit} · ${i.name}`).join('\n')}\nPode me passar o preço de cada item, o frete, o prazo e a entrega?`;
 
   /* ------------------------------------------------------------------
-     Hero: as respostas do WhatsApp entram na tabela
+     Hero: o WhatsApp avisa, o app resolve
      ------------------------------------------------------------------ */
   const hero = (() => {
-    const table = $('#heroTable'), stage = $('.hero__stage');
     const chat = new Chat($('#heroChat'));
-    const order = ['m', 'p', 'r'];
-    const rows = {};
-    REPS.forEach((r) => {
-      const row = document.createElement('div');
-      row.className = 'happ__row';
-      row.innerHTML = `<span class="who"><span class="av av--${r.id}">${r.name[0]}</span><span><b>${r.name}</b><small>${r.brand}</small></span></span>
-        <span class="st" data-st></span><span class="tot" data-tot><span class="dim">-</span></span><span class="dim" data-prazo>-</span><span class="dim" data-ent>-</span>
-        <span class="best-chip">Menor total completo</span>`;
-      table.appendChild(row); rows[r.id] = row;
-    });
-    const setSt = (id, html, cls = '') => { const s = rows[id].querySelector('[data-st]'); s.className = `st ${cls}`; s.innerHTML = html; };
-    const prog = (n) => { $('#heroProgLabel').textContent = `${n} de 3 respostas`; $('#heroProgBar').style.width = `${(n / 3) * 100}%`; };
-    function fill(r) {
-      const q = quote(r, ITEMS.map((i, k) => ({ ...i, q: DEFAULT_Q[k] })));
-      const row = rows[r.id];
-      setSt(r.id, `<svg><use href="#i-check"/></svg>Respondeu ${r.time}`, 'st--ok');
-      row.querySelector('[data-tot]').innerHTML = `${brl(q.total)}${q.complete ? '' : `<small>Sem rejunte · ${q.has} de ${q.of}</small>`}`;
-      row.querySelector('[data-prazo]').textContent = r.prazo; row.querySelector('[data-prazo]').className = '';
-      row.querySelector('[data-ent]').textContent = r.entrega; row.querySelector('[data-ent]').className = '';
-      if (ANIM) gsap.fromTo(row, { backgroundColor: 'rgba(16,194,142,.16)' }, { backgroundColor: 'rgba(16,194,142,0)', duration: 1.4, clearProps: 'backgroundColor' });
-    }
-    function reset() {
-      REPS.forEach((r) => {
-        const row = rows[r.id]; row.classList.remove('is-best');
-        setSt(r.id, `<svg><use href="#i-send"/></svg>Enviada 10:52`);
-        row.querySelector('[data-tot]').innerHTML = '<span class="dim">-</span>';
-        ['[data-prazo]', '[data-ent]'].forEach((s) => { const e = row.querySelector(s); e.textContent = '-'; e.className = 'dim'; });
-        if (hasGSAP) gsap.set(row.querySelector('.best-chip'), { opacity: 0 });
-      });
-      prog(0);
-    }
-    async function fly(fromEl, toEl, label) {
-      if (!ANIM || !DESKTOP()) return;
-      const s = stage.getBoundingClientRect(), a = fromEl.getBoundingClientRect(), b = toEl.getBoundingClientRect();
-      const g = document.createElement('span'); g.className = 'ghost'; g.textContent = label; stage.appendChild(g);
-      const x0 = a.left - s.left + a.width / 2, y0 = a.top - s.top + a.height / 2;
-      const x1 = b.left - s.left + 30, y1 = b.top - s.top + b.height / 2;
-      gsap.set(g, { x: x0, y: y0, xPercent: -50, yPercent: -50, scale: .6, opacity: 0 });
-      await gsap.timeline()
-        .to(g, { scale: 1, opacity: 1, duration: .25, ease: 'back.out(2)' })
-        .to(g, { x: x1, duration: .8, ease: 'power3.inOut' }, '>')
-        .to(g, { y: y1, duration: .8, ease: 'power2.in' }, '<')
-        .to(g, { scale: .5, opacity: 0, duration: .2 }).then();
-      g.remove();
-    }
+    const semanaHTML = () => `
+      <p class="h">Sua semana</p>
+      <p class="sub">8 a 12 de dezembro</p>
+      <span class="label">A pagar · 4 boletos</span>
+      <div class="rows">
+        <div class="row"><span class="d">Ter</span><span>Votorantim</span><span class="v">R$ 1.240</span></div>
+        <div class="row is-heavy"><span class="d">Qui</span><span>Quartzolit</span><span class="v">R$ 3.180</span></div>
+        <div class="row is-heavy"><span class="d">Qui</span><span>Tigre</span><span class="v">R$ 860</span></div>
+        <div class="row"><span class="d">Sex</span><span>Votorantim</span><span class="v">R$ 1.240</span></div>
+      </div>
+      <span class="label">Pedido pronto</span>
+      <p>Cimento, argamassa e rejunte acabam antes de sexta. O pedido está montado no app.</p>`;
+    const cotHTML = () => `
+      <p class="h">Cotação respondida</p>
+      <p class="sub">Reposição para sexta · 3 de 3 responderam</p>
+      <div class="rows">
+        <div class="row row--2 is-best"><span>Marcos · Quartzolit</span><span class="v">R$ 4.320</span></div>
+        <div class="row row--2"><span>Rafael · Votorantim</span><span class="v">R$ 4.370</span></div>
+        <div class="row row--2"><span>Paulo · Itambé <span class="miss">2 de 3</span></span><span class="v">R$ 3.830</span></div>
+      </div>
+      <p>Marcos fecha o pedido completo pelo menor total, com frete incluso.</p>`;
+    const actions = (labels) => {
+      const w = document.createElement('div'); w.className = 'msg-actions';
+      w.innerHTML = labels.map((l) => `<span class="wa-btn">${l}</span>`).join('');
+      chat.pop(w);
+    };
     let running = false;
     async function loop() {
       if (running) return; running = true;
       for (;;) {
-        reset();
-        await wait(900);
-        REPS.forEach((r) => setSt(r.id, `<svg><use href="#i-clock"/></svg>Lida 10:5${r.id === 'm' ? 4 : 6}`));
-        for (let k = 0; k < order.length; k++) {
-          const r = repById(order[k]);
-          $('#heroWho').textContent = `${r.name} ${r.brand}`;
-          $('#heroAvatar').textContent = r.name[0];
-          $('#heroWhoSub').textContent = 'online';
-          chat.clear();
-          chat.msg(`<p style="white-space:pre-line">${esc(quoteMsg(r, ITEMS.map((i, n) => ({ ...i, q: DEFAULT_Q[n] }))))}</p>`, { out: true, time: '10:52' });
-          await wait(700);
-          $('#heroWhoSub').textContent = 'digitando…';
-          await chat.typing(1300);
-          $('#heroWhoSub').textContent = 'online';
-          const m = chat.msg(`<p>${esc(r.raw)}</p>`, { time: r.time });
-          await wait(600);
-          const q = quote(r, ITEMS.map((i, n) => ({ ...i, q: DEFAULT_Q[n] })));
-          await fly(m, rows[r.id].querySelector('[data-tot]'), brl(q.total));
-          fill(r); prog(k + 1);
-          await wait(1500);
-        }
-        rows.m.classList.add('is-best');
-        if (ANIM) gsap.to(rows.m.querySelector('.best-chip'), { opacity: 1, y: 0, duration: .5, ease: 'back.out(2)' });
-        else rows.m.querySelector('.best-chip').style.opacity = 1;
-        await wait(4200);
+        chat.clear();
+        await wait(300);
+        chat.day('Segunda, 8 de dez');
+        await chat.typing(1100);
+        chat.msg(semanaHTML(), { time: '07:30' });
+        actions(['Pedir cotação', 'Abrir no app']);
+        await wait(3600);
+        chat.day('Quarta, 10 de dez');
+        await chat.typing(1100);
+        chat.msg(cotHTML(), { time: '11:21' });
+        actions(['Comparar no app']);
+        await wait(6500);
       }
     }
-    reset();
     return { loop };
   })();
 
@@ -257,17 +223,37 @@
       toastEl.textContent = text; toastEl.classList.add('is-on');
       clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('is-on'), 3400);
     }
+    const coachText = $('#demoCoachText');
+    function coach() {
+      $$('.is-next', main).forEach((e) => e.classList.remove('is-next'));
+      let text = '', target = null;
+      const q = (sel) => $(sel, main);
+      if (!sheetWrap.hidden) text = 'Confira o resumo e escolha como enviar a confirmação.';
+      else if (!pasteDrawer.hidden) { text = 'Confira o que o Acompanha leu na mensagem e salve.'; target = q('#btnSalvarResp'); }
+      else if (!drawer.hidden) { text = 'Marque os representantes e escolha por onde enviar. Depois, confirme.'; target = q('#btnEnviarCot'); }
+      else if (S.step === 0) { text = active().length ? 'Confira as quantidades e toque em Pedir cotação.' : 'Adicione pelo menos um item ao pedido.'; target = active().length ? q('#btnCotar') : null; }
+      else if (S.step === 1) {
+        const rem = q('[data-remind-rep]'), paste = q('[data-paste]'), cmp = q('#btnComparar');
+        const all = REPS.filter((r) => S.status[r.id]).every((r) => S.status[r.id] === 'replied');
+        if (all && !cmp.disabled) { text = 'Todos responderam. Toque em Comparar respostas.'; target = cmp; }
+        else if (paste) { text = 'Toque em Colar resposta para trazer o que o representante escreveu.'; target = paste; }
+        else if (rem) { text = `${repById(rem.dataset.remindRep).name} ainda não respondeu. Lembre ou compare sem ele.`; target = rem; }
+        else text = 'Aguardando as respostas. Elas entram na tabela assim que chegam.';
+      } else { text = 'Toque numa coluna para escolher o representante. Depois, feche o pedido.'; target = q('#btnFechar'); }
+      coachText.textContent = text;
+      if (target && !target.disabled) target.classList.add('is-next');
+    }
     function openPanel(el) {
-      scrim.hidden = false; el.hidden = false;
+      scrim.hidden = false; el.hidden = false; coach();
       if (ANIM) { gsap.fromTo(scrim, { opacity: 0 }, { opacity: 1, duration: .3 }); gsap.fromTo(el, { xPercent: 100 }, { xPercent: 0, duration: .55, ease: 'expo.out' }); }
     }
     function closePanels() {
       const open = [drawer, pasteDrawer].filter((d) => !d.hidden);
-      const done = () => { open.forEach((d) => { d.hidden = true; }); scrim.hidden = true; };
+      const done = () => { open.forEach((d) => { d.hidden = true; }); scrim.hidden = true; coach(); };
       if (ANIM && open.length) { gsap.to(open, { xPercent: 100, duration: .35, ease: 'power2.in', onComplete: done }); gsap.to(scrim, { opacity: 0, duration: .3 }); } else done();
     }
     function openSheet(html) {
-      sheet.innerHTML = html; sheetWrap.hidden = false;
+      sheet.innerHTML = html; sheetWrap.hidden = false; coach();
       if (ANIM) { gsap.fromTo(sheetWrap, { opacity: 0 }, { opacity: 1, duration: .25 }); gsap.fromTo(sheet, { y: 30, scale: .97 }, { y: 0, scale: 1, duration: .5, ease: 'expo.out' }); }
     }
     function swapSheet(html) {
@@ -275,7 +261,7 @@
       gsap.to(sheet, { opacity: 0, y: -8, duration: .15, onComplete: () => { sheet.innerHTML = html; gsap.fromTo(sheet, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .4, ease: 'expo.out' }); } });
     }
     function closeSheet() {
-      const done = () => { sheetWrap.hidden = true; sheet.innerHTML = ''; };
+      const done = () => { sheetWrap.hidden = true; sheet.innerHTML = ''; coach(); };
       if (ANIM) gsap.to(sheetWrap, { opacity: 0, duration: .2, onComplete: done }); else done();
     }
 
@@ -403,6 +389,7 @@
       const btn = $('#btnComparar');
       btn.disabled = n < Math.min(2, ids.length);
       btn.textContent = n && n < ids.length && !btn.disabled ? `Comparar sem ${joinPt(REPS.filter((r) => S.status[r.id] && S.status[r.id] !== 'replied').map((r) => r.name))}` : 'Comparar respostas';
+      setTimeout(coach, 0);
       $('#quoteHint').textContent = n === ids.length ? 'Todos responderam.' : S.mode === 'A' ? 'Cole as respostas conforme chegarem.' : (S.remind ? 'Passou do tempo combinado. Dá para lembrar ou comparar sem ele.' : 'Aguardando respostas.');
     }
 
@@ -663,6 +650,7 @@
       if (S.step === 0) summary.innerHTML = n ? `<b>${n} ${n === 1 ? 'item' : 'itens'}</b> pelo seu ritmo de compra. Na última compra parecida, os mesmos itens custaram <b>${brl(lastTotal())}</b>.` : 'Nenhum item no pedido.';
       if (S.step === 1) { summary.innerHTML = S.mode === 'A' ? 'Cada conversa abriu no seu WhatsApp com a mensagem pronta. Quando a resposta chegar, cole aqui.' : `A cotação saiu do número do Acompanha, em nome da <b>${esc(P.loja)}</b>.`; renderQuote(); }
       if (S.step === 2) renderMatrix();
+      coach();
     }
     function reset() {
       S.token++; S.status = {}; S.max = 0; S.choice = 'm'; S.remind = false;
@@ -990,7 +978,7 @@
     $$('[data-swap="a"]').forEach((e) => { e.style.opacity = 0; });
     $$('[data-swap="b"]').forEach((e) => { e.style.opacity = 1; });
     $('#chaosCount').textContent = '1';
-    $('#chaosCountLabel').innerHTML = 'tabela com<br>as três respostas';
+    $('#chaosCountLabel').innerHTML = 'tela no<br>seu celular';
     $('#chaosField').style.display = 'none';
     hero.loop();
     return;
@@ -1014,70 +1002,73 @@
 
   /* ---------- Entrada do hero ---------- */
   gsap.timeline({ defaults: { ease: 'expo.out' }, delay: .15 })
-    .from('.hero__title .line > span', { yPercent: 115, duration: 1.2, stagger: .08 })
-    .from('.hero .kicker, .hero__lead, .hero__ctas, .personal-link', { y: 24, opacity: 0, duration: 1, stagger: .07 }, '-=.95')
-    .from('.hero__app', { y: 90, rotateX: 14, opacity: 0, duration: 1.4 }, '-=1.1')
-    .from('.hero__phone', { y: 120, rotateZ: -4, opacity: 0, duration: 1.3 }, '-=1.15')
-    .from('.float', { scale: .6, opacity: 0, duration: 1.3, stagger: .08 }, '-=1.1')
+    .from('.hero__title .line > span', { yPercent: 115, duration: 1.2, stagger: .09 })
+    .from('.hero .eyebrow, .hero__lead, .hero__ctas, .hero__meta', { y: 30, opacity: 0, duration: 1, stagger: .08 }, '-=.9')
+    .from('.hero__phone', { y: 160, rotateX: 18, rotateZ: -4, opacity: 0, duration: 1.5 }, '-=1.1')
+    .from('.float', { scale: .6, opacity: 0, duration: 1.4, stagger: .08 }, '-=1.2')
+    .from('.hero__toast', { x: -40, opacity: 0, duration: 1 }, '-=.6')
     .from('.ticker', { opacity: 0, duration: 1 }, '-=1')
-    .add(() => hero.loop(), '-=1');
+    .add(() => hero.loop(), '-=1.4');
 
   const floats = $$('.float');
   const qx = floats.map((f) => gsap.quickTo(f, 'x', { duration: 1.2, ease: 'power3' }));
   const qy = floats.map((f) => gsap.quickTo(f, 'y', { duration: 1.2, ease: 'power3' }));
-  const appEl = $('.hero__app');
-  const arx = gsap.quickTo(appEl, 'rotationY', { duration: 1.2, ease: 'power3' });
-  const ary = gsap.quickTo(appEl, 'rotationX', { duration: 1.2, ease: 'power3' });
+  const phoneEl = $('.hero__phone');
+  const prx = gsap.quickTo(phoneEl, 'rotationY', { duration: 1.2, ease: 'power3' });
+  const pry = gsap.quickTo(phoneEl, 'rotationX', { duration: 1.2, ease: 'power3' });
   $('.hero').addEventListener('pointermove', (e) => {
     if (e.pointerType !== 'mouse') return;
     const nx = e.clientX / innerWidth - .5, ny = e.clientY / innerHeight - .5;
-    floats.forEach((f, i) => { const d = +f.dataset.depth * 36; qx[i](nx * d); qy[i](ny * d); });
-    arx(nx * 5); ary(-ny * 4);
+    floats.forEach((f, i) => { const d = +f.dataset.depth * 40; qx[i](nx * d); qy[i](ny * d); });
+    prx(nx * 10); pry(-ny * 8);
   });
-  floats.forEach((f) => gsap.to(f, { yPercent: -50 * +f.dataset.depth, rotation: (Math.random() - .5) * 24, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } }));
+  floats.forEach((f) => gsap.to(f, { yPercent: -60 * +f.dataset.depth, rotation: (Math.random() - .5) * 30, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } }));
+  gsap.to('.hero__copy', { yPercent: -18, opacity: .2, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
 
   /* ---------- Problema: as palavras acendem com a rolagem ---------- */
   const split = new SplitText('#manifesto', { type: 'words', wordsClass: 'word' });
   gsap.fromTo(split.words, { opacity: .14 }, { opacity: 1, stagger: .1, ease: 'none', scrollTrigger: { trigger: '#manifesto', start: 'top 80%', end: 'bottom 45%', scrub: true } });
 
-  /* ---------- Caos → tabela ---------- */
+  /* ---------- Caos → o app no celular ---------- */
   (() => {
     const field = $('#chaosField');
     const wa = (who, t, time) => `<b>${who}</b>${t}<time>${time}</time>`;
     const papers = [
-      { c: 'paper--wa', x: 40, y: 14, r: -6, h: wa('Marcos Quartzolit', 'cimento 38,50 argamassa 42 rejunte 13,75 frete nosso 45d', '10:58') },
-      { c: 'paper--audio', x: 74, y: 12, r: 5, h: '<span class="pl">▶</span><span class="wave"></span><small>0:47</small>' },
-      { c: 'paper--note', x: 56, y: 60, r: 7, h: 'Marcos 4.320<br>Rafael 4.190 + frete?<br>Paulo 3.680 sem rej.<br>quem é mais barato??' },
-      { c: 'paper--wa', x: 86, y: 54, r: -4, h: wa('Paulo Itambé', 'rejunte tô sem. resto mando a 36 e 38, frete 150', '11:01') },
-      { c: 'paper--pdf', x: 32, y: 72, r: -3, h: '<span class="ic">PDF</span><b>orcamento_votorantim.pdf</b><span class="ln"></span><span class="ln" style="width:60%"></span>' },
+      { c: 'paper--wa', x: 40, y: 12, r: -6, h: wa('Marcos Quartzolit', 'cimento 38,50 argamassa 42 rejunte 13,75 frete nosso 45d', '10:58') },
+      { c: 'paper--boleto', x: 74, y: 10, r: 6, h: '<b>Banco · Boleto</b><br>Beneficiário: Quartzolit<div class="val"><span>Venc. 11/12/2026</span><span>R$ 3.180,00</span></div><div class="bar"></div>' },
+      { c: 'paper--note', x: 55, y: 60, r: 7, h: 'Marcos 4.320<br>Rafael 4.190 + frete?<br>Paulo 3.680 sem rej.<br>quem é mais barato??' },
+      { c: 'paper--wa', x: 86, y: 56, r: -4, h: wa('Paulo Itambé', 'rejunte tô sem. resto mando a 36 e 38, frete 150', '11:01') },
+      { c: 'paper--danfe', x: 32, y: 72, r: -3, h: '<div class="hd"><span>DANFE</span><span>NF-e 99102</span></div>VOTORANTIM CIMENTOS S.A.<div class="ln"></div><div class="ln" style="width:70%"></div>CIMENTO CP-II 50KG ... 60 SC<div class="ln"></div>FAT: 2x · 09/12 · 09/01' },
       { c: 'paper--tape', x: 93, y: 30, r: 11, h: '2.220,00 +<br>1.640,00 +<br>330,00 +<br>180,00 ?<br>———<br>4.370,00' },
       { c: 'paper--call', x: 62, y: 32, r: -4, h: '<i>☎</i><span><b>Chamada perdida</b><br>Rafael Votorantim (2)</span>' },
-      { c: 'paper--postit', x: 48, y: 38, r: 12, h: 'Paulo tem<br>rejunte?' },
-      { c: 'paper--wa', x: 78, y: 80, r: -9, h: wa('Rafael Votorantim', 'opa! te passo os valores depois do almoço', '11:02') },
+      { c: 'paper--audio', x: 47, y: 40, r: 10, h: '<span class="pl">▶</span><span class="wave"></span><small>0:47</small>' },
+      { c: 'paper--wa', x: 78, y: 82, r: -9, h: wa('Rafael Votorantim', 'opa! te passo os valores depois do almoço', '11:02') },
       { c: 'paper--photo', x: 68, y: 74, r: 4, h: '<img src="assets/img/cimento.jpg" alt="">' },
-      { c: 'paper--postit', x: 8, y: 82, r: -10, h: 'frete do Rafael<br>é 180 ou 150?' },
-      { c: 'paper--note', x: 20, y: 8, r: -5, h: '60 cimento<br>40 argamassa<br>24 rejunte cinza<br>pra sexta' },
+      { c: 'paper--postit', x: 8, y: 82, r: -10, h: 'Boleto Tigre<br>vence quando???' },
+      { c: 'paper--boleto', x: 18, y: 6, r: -5, h: '<b>Banco · Boleto</b><br>Beneficiário: Votorantim<div class="val"><span>Venc. 09/12/2026</span><span>R$ 1.240,00</span></div><div class="bar"></div>' },
+      { c: 'paper--postit', x: 24, y: 90, r: 7, h: 'frete do Rafael<br>é 180 ou 150?' },
       { c: 'paper--photo', x: 90, y: 4, r: 8, h: '<img src="assets/img/rejunte-cinza.jpg" alt="">' },
     ];
     field.innerHTML = papers.map((p) => `<div class="paper ${p.c}" style="left:${p.x}%;top:${p.y}%">${p.h}</div>`).join('');
-    const els = $$('.paper', field), result = $('.chaos__result'), countEl = $('#chaosCount');
-    result.style.transform = 'none'; gsap.set(result, { xPercent: -50, yPercent: -50 });
+    const els = $$('.paper', field), phone = $('.chaos__phone'), countEl = $('#chaosCount');
+    countEl.textContent = papers.length;
+    phone.style.transform = 'none';
+    gsap.set(phone, { xPercent: -50, yPercent: -50 });
     els.forEach((el, i) => gsap.set(el, { rotation: papers[i].r, xPercent: -50, yPercent: -50, scale: DESKTOP() ? 1 : .6 }));
-    $('#chaosCount').textContent = papers.length;
-    const center = () => ({ x: result.offsetLeft, y: result.offsetTop });
+    const center = () => ({ x: phone.offsetLeft, y: phone.offsetTop });
     const count = { n: papers.length };
     gsap.from(els, { y: () => innerHeight * .6, opacity: 0, rotation: (i) => papers[i].r * 4, stagger: .03, ease: 'power2.out', scrollTrigger: { trigger: '#chaos', start: 'top 85%', end: 'top top', scrub: 1 } });
     const tl = gsap.timeline({ scrollTrigger: { trigger: '#chaos', start: 'top top', end: '+=180%', scrub: 1, pin: true, anticipatePin: 1, invalidateOnRefresh: true } });
-    tl.set(result, { opacity: 0, scale: .85 }, 0)
+    tl.set(phone, { opacity: 0, scale: .8 }, 0)
       .to(els, { x: (i, el) => center().x - el.offsetLeft, y: (i, el) => center().y - el.offsetTop, rotation: 0, scale: .15, opacity: 0, stagger: { each: .025, from: 'random' }, duration: .4, ease: 'power3.in' }, .15)
-      .to(count, { n: 1, duration: .5, ease: 'none', onUpdate: () => { countEl.textContent = Math.round(count.n); } }, .15)
-      .to(result, { opacity: 1, scale: 1, duration: .3, ease: 'back.out(1.4)' }, .7)
-      .from('.mini-matrix .mm__row', { opacity: 0, x: -12, stagger: .03, duration: .15 }, .85)
+      .to(count, { n: 1, duration: .55, ease: 'none', onUpdate: () => { countEl.textContent = Math.round(count.n); } }, .15)
+      .to(phone, { opacity: 1, scale: 1, duration: .3, ease: 'back.out(1.6)' }, .7)
+      .from('.chaos__phone img', { yPercent: 6, duration: .3, ease: 'power2.out' }, .8)
       .to('[data-swap="a"]', { yPercent: -40, opacity: 0, duration: .15 }, .72)
       .fromTo('[data-swap="b"]', { yPercent: 40, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .2 }, .8)
       .add(() => {}, 1.2);
     tl.eventCallback('onUpdate', () => {
-      $('#chaosCountLabel').innerHTML = tl.progress() > .6 ? 'tabela com<br>as três respostas' : 'mensagens, anotações<br>e papéis';
+      $('#chaosCountLabel').innerHTML = tl.progress() > .6 ? 'tela no<br>seu celular' : 'mensagens, notas<br>e papéis';
     });
   })();
 
@@ -1134,8 +1125,7 @@
 
   /* ---------- CTA e rodapé ---------- */
   gsap.from('.cta', { scale: .95, borderRadius: 120, ease: 'none', scrollTrigger: { trigger: '.cta', start: 'top bottom', end: 'top 35%', scrub: true } });
-  const fw = new SplitText('#footerWord', { type: 'chars' });
-  gsap.from(fw.chars, { yPercent: 100, opacity: 0, duration: 1.2, stagger: .04, ease: 'expo.out', scrollTrigger: { trigger: '.footer', start: 'top 85%' } });
+  gsap.from('#footerWord svg', { yPercent: 40, opacity: 0, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: '.footer', start: 'top 85%' } });
 
   document.fonts?.ready.then(() => ScrollTrigger.refresh());
 })();
