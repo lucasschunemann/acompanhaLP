@@ -111,23 +111,6 @@
   const joinAo = (names) => joinPt(names.map((n) => `ao ${n}`));
 
   /* ------------------------------------------------------------------
-     Ticker: o que o Acompanha leu hoje
-     ------------------------------------------------------------------ */
-  const tick = [
-    ['Marcos · Quartzolit', 'respondeu a cotação', 'R$ 4.320,00', 'green', 'completa'],
-    ['NF-e 99102', 'Votorantim', 'R$ 1.240,00', 'orange', 'vence ter'],
-    ['Paulo · Itambé', 'respondeu a cotação', 'R$ 3.830,00', 'orange', '2 de 3 itens'],
-    ['NF-e 15530', 'Quartzolit', 'R$ 3.180,00', 'orange', 'vence qui'],
-    ['Rafael · Votorantim', 'leu a cotação', '11:02', 'gray', 'aguardando'],
-    ['NF-e 31007', 'Eternit', 'R$ 520,00', 'green', 'pago'],
-    ['NF-e 47710', 'Tigre', 'R$ 860,00', 'orange', 'vence qui'],
-    ['Pedido', 'reposição para sexta', '3 itens', 'gray', 'montado'],
-    ['NF-e 88213', 'Gerdau', 'R$ 2.410,00', 'gray', '22 dez'],
-  ];
-  const tickerHTML = tick.map(([a, b, v, c, t]) => `<span class="ticker__item"><b>${a}</b>${b} · ${v}<span class="tag tag--${c}">${t}</span></span>`).join('');
-  $('#ticker').innerHTML = tickerHTML + tickerHTML;
-
-  /* ------------------------------------------------------------------
      Conversa de WhatsApp reutilizável
      ------------------------------------------------------------------ */
   class Chat {
@@ -869,7 +852,7 @@
   (() => {
     const rN = $('#rNotas'), rC = $('#rCot'), rB = $('#rBoletos');
     const oN = $('#oNotas'), oC = $('#oCot'), oB = $('#oBoletos');
-    const hoursEl = $('#calcHours'), daysEl = $('#calcDays'), grid = $('#mondays');
+    const hoursEl = $('#calcHours'), daysEl = $('#calcDays');
     const state = { hours: 0 }, W = 4.33;
     const fill = (r) => r.style.setProperty('--p', `${((r.value - r.min) / (r.max - r.min)) * 100}%`);
     const sync = () => { [rN, rC, rB].forEach(fill); oN.textContent = rN.value; oC.textContent = rC.value; oB.textContent = rB.value; };
@@ -881,11 +864,8 @@
       const hours = Math.round(((before - after) * 12) / 60);
       const days = hours / 9;
       daysEl.textContent = Math.round(days);
-      const show = Math.min(60, Math.ceil(days));
-      grid.innerHTML = Array.from({ length: show }, (_, i) => `<span class="monday ${i === show - 1 && days % 1 > 0 && days < 60 ? 'is-part' : ''}"></span>`).join('');
       if (ANIM) {
         gsap.to(state, { hours, duration: .8, ease: 'expo.out', onUpdate: () => { hoursEl.textContent = Math.round(state.hours).toLocaleString('pt-BR'); } });
-        gsap.from('.monday', { scale: 0, duration: .45, ease: 'back.out(2)', stagger: { each: .008, from: 'end' } });
       } else hoursEl.textContent = hours.toLocaleString('pt-BR');
     }
     let deb;
@@ -996,18 +976,15 @@
     lenis.scrollTo(target, { offset: id === '#top' ? 0 : -20, duration: 1.6 });
   }));
 
-  gsap.to('.progress', { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: .3 } });
   const nav = $('#nav');
   ScrollTrigger.create({ start: 0, end: 'max', onUpdate: (s) => nav.classList.toggle('is-hidden', s.direction === 1 && s.scroll() > 600) });
 
   /* ---------- Entrada do hero ---------- */
   gsap.timeline({ defaults: { ease: 'expo.out' }, delay: .15 })
     .from('.hero__title .line > span', { yPercent: 115, duration: 1.2, stagger: .09 })
-    .from('.hero .eyebrow, .hero__lead, .hero__ctas, .hero__meta', { y: 30, opacity: 0, duration: 1, stagger: .08 }, '-=.9')
+    .from('.hero__lead, .hero__ctas', { y: 30, opacity: 0, duration: 1, stagger: .08 }, '-=.9')
     .from('.hero__phone', { y: 160, rotateX: 18, rotateZ: -4, opacity: 0, duration: 1.5 }, '-=1.1')
     .from('.float', { scale: .6, opacity: 0, duration: 1.4, stagger: .08 }, '-=1.2')
-    .from('.hero__toast', { x: -40, opacity: 0, duration: 1 }, '-=.6')
-    .from('.ticker', { opacity: 0, duration: 1 }, '-=1')
     .add(() => hero.loop(), '-=1.4');
 
   const floats = $$('.float');
@@ -1125,7 +1102,6 @@
 
   /* ---------- CTA e rodapé ---------- */
   gsap.from('.cta', { scale: .95, borderRadius: 120, ease: 'none', scrollTrigger: { trigger: '.cta', start: 'top bottom', end: 'top 35%', scrub: true } });
-  gsap.from('#footerWord svg', { yPercent: 40, opacity: 0, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: '.footer', start: 'top 85%' } });
 
   document.fonts?.ready.then(() => ScrollTrigger.refresh());
 })();

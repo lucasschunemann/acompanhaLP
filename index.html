@@ -38,7 +38,6 @@
   <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
-<div class="progress" aria-hidden="true"></div>
 
 <header class="nav" id="nav">
   <a class="logo" href="#top" aria-label="Acompanha, início"><svg class="logo__svg" viewBox="0 0 118 35"><use href="#logo-path"/></svg></a>
@@ -69,25 +68,19 @@
 
 <!-- HERO ================================================================ -->
 <section class="hero" aria-labelledby="hero-title">
-  <div class="hero__bg dots" aria-hidden="true"></div>
   <div class="wrap hero__grid">
     <div class="hero__copy">
-      <span class="eyebrow">Para lojas de material de construção</span>
       <h1 class="h-xl hero__title" id="hero-title">
         <span class="line"><span>Sua segunda</span></span>
         <span class="line"><span>já chega</span></span>
-        <span class="line"><span class="green">resolvida.</span></span>
+        <span class="line">resolvida.</span>
       </h1>
       <p class="lead hero__lead" data-note="A tarefa antes da plataforma|O subtítulo descreve o trabalho que a loja já faz, na ordem em que faz: montar o pedido, pedir preço, comparar e fechar. Nenhum termo de software.">
         O Acompanha lê as notas fiscais da <b data-p="loja">Casa do Construtor</b>, monta o pedido e pede cotação aos seus representantes pelo WhatsApp. As respostas chegam no app lado a lado, com preço, frete e prazo.
       </p>
       <div class="hero__ctas">
-        <a class="btn btn--primary" href="#cotacao">Fazer uma cotação de teste <svg class="arrow" width="18" height="18"><use href="#i-arrow"/></svg></a>
-        <button class="personal-chip" type="button" data-open-personal>Ver com o nome da minha loja</button>
-      </div>
-      <div class="hero__meta">
-        <span><svg><use href="#i-whats"/></svg> Com os representantes que você já tem</span>
-        <span><svg><use href="#i-lock"/></svg> Só os dados da sua loja</span>
+        <a class="btn btn--primary" href="#cotacao">Fazer uma cotação de teste</a>
+        <button class="btn btn--ghost" type="button" data-open-personal>Ver com o nome da minha loja</button>
       </div>
     </div>
 
@@ -113,15 +106,9 @@
           </div>
         </div>
       </div>
-
-      <div class="hero__toast">
-        <span class="hero__toast-icon"><svg><use href="#i-check"/></svg></span>
-        <span><b>Paulo respondeu a cotação</b>R$ 3.830,00 com frete. Falta o rejunte cinza.</span>
-      </div>
     </div>
   </div>
 
-  <div class="ticker" aria-hidden="true"><div class="ticker__track" id="ticker"></div></div>
 </section>
 
 <!-- PROBLEMA ============================================================ -->
@@ -159,7 +146,7 @@
 <section class="demo section" id="cotacao" aria-labelledby="demo-title">
   <div class="wrap">
     <div class="section__head">
-      <h2 class="h-l" id="demo-title">Faça uma cotação.</h2>
+      <h2 class="h-l" id="demo-title">Faça uma cotação</h2>
       <p class="lead">Esta é a tela de pedido do Acompanha, com dados de exemplo. Ajuste as quantidades, peça preço aos representantes, compare as respostas e feche.</p>
     </div>
 
@@ -300,7 +287,7 @@
 <section class="section" id="envio" aria-labelledby="envio-title">
   <div class="wrap">
     <div class="section__head">
-      <h2 class="h-l" id="envio-title">Duas formas de enviar<br>a cotação.</h2>
+      <h2 class="h-l" id="envio-title">Duas formas de enviar a cotação</h2>
       <p class="lead">Na cotação e no fechamento, você escolhe por onde a mensagem sai. Dá para usar as duas na mesma semana.</p>
     </div>
     <div class="ways">
@@ -331,7 +318,7 @@
 <section class="section setup-sec" id="configurar" aria-labelledby="setup-title">
   <div class="wrap">
     <div class="section__head">
-      <h2 class="h-l" id="setup-title">A configuração<br>é feita uma vez.</h2>
+      <h2 class="h-l" id="setup-title">A configuração é feita uma vez</h2>
       <p class="lead">A loja entra com e-mail e senha, no computador ou no celular. Depois são três passos: monitor de compras, representantes e avisos.</p>
     </div>
     <div class="setup">
@@ -399,7 +386,7 @@
 <section class="section" id="teste" aria-labelledby="test-title" style="padding-top:0">
   <div class="wrap test">
     <div class="section__head">
-      <h2 class="h-l" id="test-title">Quem fecha mais barato?<br>Você tem dez segundos.</h2>
+      <h2 class="h-l" id="test-title">Quem fecha mais barato? Você tem dez segundos</h2>
       <p class="lead">Mesma pergunta, mesmas três respostas, duas rodadas. Na primeira, as mensagens como chegam no WhatsApp. Na segunda, a tabela do Acompanha.</p>
     </div>
 
@@ -407,7 +394,7 @@
       <div class="test__screen test__intro" data-screen="intro">
         <p class="test__order"><b>O pedido:</b> 60 sacos de cimento CP-II, 40 de argamassa AC-II e 24 rejuntes cinza.</p>
         <h3 class="h-m">Qual representante entrega o pedido completo pelo menor total, já com frete?</h3>
-        <button class="btn btn--dark" type="button" data-test-start>Começar a rodada 1 <svg class="arrow" width="18" height="18"><use href="#i-arrow"/></svg></button>
+        <button class="btn btn--dark" type="button" data-test-start>Começar a rodada 1</button>
       </div>
       <div class="test__screen" data-screen="round" hidden>
         <div class="test__top">
@@ -421,9 +408,9 @@
         <div class="test__options" id="testOptions"></div>
       </div>
       <div class="test__screen test__intro" data-screen="between" hidden>
-        <p class="kicker" id="testBetweenTag">Rodada 1</p>
+        <p class="test__tag" id="testBetweenTag">Rodada 1</p>
         <h3 class="h-m" id="testBetweenTitle"></h3>
-        <button class="btn btn--primary" type="button" data-test-next>Rodada 2: a tabela <svg class="arrow" width="18" height="18"><use href="#i-arrow"/></svg></button>
+        <button class="btn btn--primary" type="button" data-test-next>Rodada 2: a tabela</button>
       </div>
       <div class="test__screen test__result" data-screen="result" hidden>
         <h3 class="h-m" id="testHeadline"></h3>
@@ -442,7 +429,7 @@
 <section class="rhythm" id="ritmo" aria-labelledby="rhythm-title">
   <div class="rhythm__pin">
     <div class="wrap rhythm__head">
-      <h2 class="h-l" id="rhythm-title">Uma semana<br>com o Acompanha.</h2>
+      <h2 class="h-l" id="rhythm-title">Uma semana com o Acompanha</h2>
       <p class="lead">O app guarda o pedido, a cotação e os boletos. O WhatsApp avisa quando há algo para decidir.</p>
     </div>
     <div class="rhythm__track" id="rhythmTrack">
@@ -491,7 +478,7 @@
 <section class="section panel-sec" id="painel" aria-labelledby="panel-title">
   <div class="wrap">
     <div class="section__head">
-      <h2 class="h-l" id="panel-title">O caixa da semana,<br>a partir das notas.</h2>
+      <h2 class="h-l" id="panel-title">O caixa da semana, a partir das notas</h2>
       <p class="lead">A tela Semana mostra o que vence e o que repor, dia a dia. Marque o boleto como pago e envie o pedido para ver a tela fechar.</p>
     </div>
 
@@ -599,7 +586,7 @@
 <section class="section" id="tempo" aria-labelledby="calc-title" style="padding-top: clamp(140px, 16vw, 220px)">
   <div class="wrap">
     <div class="section__head">
-      <h2 class="h-l" id="calc-title">Quanto tempo<br>volta para o balcão.</h2>
+      <h2 class="h-l" id="calc-title">Quanto tempo volta para o balcão</h2>
       <p class="lead">Ajuste para o tamanho da sua loja. A conta usa tempos médios por tarefa, abertos logo abaixo.</p>
     </div>
     <div class="calc">
@@ -618,12 +605,10 @@
         </div>
       </div>
       <div class="calc__out" aria-live="polite">
-        <div class="dots" aria-hidden="true"></div>
         <div>
           <div class="calc__big"><span id="calcHours">0</span><small>horas por ano</small></div>
           <p class="calc__sub">O equivalente a <b id="calcDays">0</b> dias de trabalho de 9 horas.</p>
         </div>
-        <div class="mondays" id="mondays" aria-hidden="true"></div>
         <details class="calc__fine">
           <summary>Como a conta é feita</summary>
           <ul>
@@ -643,7 +628,7 @@
 <section class="section" id="vocabulario" aria-labelledby="vocab-title" style="padding-top:0">
   <div class="wrap">
     <div class="section__head">
-      <h2 class="h-l" id="vocab-title">Os nomes que<br>a loja já usa.</h2>
+      <h2 class="h-l" id="vocab-title">Os nomes que a loja já usa</h2>
     </div>
     <div class="vocab" id="vocab" data-note="Vocabulário como decisão de produto|Base: Scarcity, de Mullainathan e Shafir (2013), sobre como a escassez estreita a atenção para o curto prazo, e o modelo de comportamento de BJ Fogg: motivação, capacidade e gatilho no mesmo momento. Também a segunda heurística de Nielsen (1994), correspondência entre o sistema e o mundo real: termo familiar reduz o esforço de cada decisão.">
       <div class="vrow"><span class="vrow__old">Duplicatas</span><span class="vrow__arrow"><svg><use href="#i-arrow"/></svg></span><span class="vrow__new"><span>A pagar</span></span></div>
@@ -660,7 +645,7 @@
 <section class="section" id="planos" aria-labelledby="plans-title" style="padding-top:0">
   <div class="wrap">
     <div class="section__head">
-      <h2 class="h-l" id="plans-title">Planos.</h2>
+      <h2 class="h-l" id="plans-title">Planos</h2>
       <p class="lead">O plano básico cobre a rotina de compra da loja pequena. O completo acrescenta as análises de preço e margem.</p>
     </div>
     <div class="plans">
@@ -699,7 +684,7 @@
 <section class="section" id="perguntas" aria-labelledby="faq-title" style="padding-top:0">
   <div class="wrap faq-grid">
     <div class="section__head" style="margin:0">
-      <h2 class="h-l" id="faq-title">Perguntas<br>frequentes.</h2>
+      <h2 class="h-l" id="faq-title">Perguntas frequentes</h2>
     </div>
     <div class="faq" id="faq">
       <details><summary>Preciso de certificado digital?<svg><use href="#i-plus"/></svg></summary><div class="faq__a"><p>Sim, o certificado A1 da loja. É com ele que o monitor de compras lê as notas fiscais emitidas para o seu CNPJ. O cadastro é feito uma vez, na configuração.</p></div></details>
@@ -717,7 +702,7 @@
 <section class="cta section" id="demonstracao" aria-labelledby="cta-title">
   <div class="wrap cta__grid">
     <div class="section__head" style="margin:0">
-      <h2 class="h-l" id="cta-title">Veja o Acompanha com as notas da sua loja.</h2>
+      <h2 class="h-l" id="cta-title">Veja o Acompanha com as notas da sua loja</h2>
       <p class="lead">Em 30 minutos, mostramos a cotação, a semana e a configuração com dados reais. Se fizer sentido, a loja já sai configurada.</p>
     </div>
     <form class="form" id="ctaForm" novalidate>
@@ -740,7 +725,7 @@
 
 <footer class="footer">
   <div class="wrap">
-    <div class="footer__word" aria-hidden="true" id="footerWord"><svg viewBox="0 0 118 35"><use href="#logo-path"/></svg></div>
+    <svg class="footer__logo" viewBox="0 0 118 35" role="img" aria-label="Acompanha"><use href="#logo-path"/></svg>
     <div class="footer__row">
       <span>Acompanha · plano básico · proposta v0.3</span>
       <span>Produto e design: lucas von</span>
